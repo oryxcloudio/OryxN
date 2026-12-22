@@ -65,7 +65,7 @@ namespace Configs {
     // Turns on useSystemCA in every TLS block of an Xray outbound, the XHTTP download leg included, unless the block sets it itself.
     void UseXraySystemCA(QJsonObject& outbound);
 
-    // The inbound Throne feeds an Xray full config through, in place of the config's own listeners.
+    // The inbound OryxN feeds an Xray full config through, in place of the config's own listeners.
     inline constexpr auto XrayFullConfigBridgeTag = "throne-bridge";
 
     // Index of the listener other clients feed the device's traffic into, -1 when there is none.
@@ -74,7 +74,7 @@ namespace Configs {
     // Drops every inbound but that listener, in every spelling of "inbounds"; true when any other inbound was dropped.
     bool KeepXrayClientListener(QJsonObject& config);
 
-    // The bridge takes the listener's tag, sniffing and user level; Throne keeps its own address, port, auth and UDP.
+    // The bridge takes the listener's tag, sniffing and user level; OryxN keeps its own address, port, auth and UDP.
     void TakeOverXrayListener(QJsonObject& bridgeInbound, const QJsonObject& listener);
 
     // Rules the Xray stream editor and the import check share; each returns an empty string when acceptable.
@@ -154,7 +154,7 @@ namespace Configs {
         QString echConfigList;
         // Only stored; the global xray_use_system_ca also turns it on at build time.
         bool useSystemCA = false;
-        // Throne's Xray fork still skips the CA check for it; the global skip_cert also turns it on at build time.
+        // OryxN's Xray fork still skips the CA check for it; the global skip_cert also turns it on at build time.
         bool allowInsecure = false;
 
         bool ParseFromLink(const QString& link) override;
@@ -359,7 +359,7 @@ namespace Configs {
         std::shared_ptr<xrayGRPC> grpc = std::make_shared<xrayGRPC>();
         std::shared_ptr<xrayXDrive> xdrive = std::make_shared<xrayXDrive>();
         std::shared_ptr<xrayKCP> kcp = std::make_shared<xrayKCP>();
-        // XDNS only; stored under Throne-only keys that Build() removes.
+        // XDNS only; stored under OryxN-only keys that Build() removes.
         ResolverSource xdnsResolvers;
 
         bool ParseFromLink(const QString& link) override;

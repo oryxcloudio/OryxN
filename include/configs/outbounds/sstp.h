@@ -26,7 +26,7 @@ namespace Configs
         bool eap_insecure = false;
         std::shared_ptr<TLS> tls = std::make_shared<TLS>();
 
-        // Throne-only, never sent to the core.
+        // OryxN-only, never sent to the core.
         bool only_advertised_routes = false;
         QString tunnel_dns = kTunnelDnsPrefer;
 

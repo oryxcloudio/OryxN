@@ -17,7 +17,7 @@ mkdir -p "$WORK/logs" "$DEPLOY"
 untar() {
     local glob="$1"
     shift
-    find download-artifact \( -path "*/Throne-*-$glob/artifacts.tgz" -o -path download-artifact/artifacts.tgz \) \
+    find download-artifact \( -path "*/OryxN-*-$glob/artifacts.tgz" -o -path download-artifact/artifacts.tgz \) \
         -not -path '*-Common-*' -print0 |
         xargs -0 -r -I{} -P "$JOBS" tar xzf {} "$@"
 }
@@ -36,28 +36,28 @@ build_installer() {
         "/DAppVersionPatch=${parts[2]:-0}" \
         "/DAppVersionBuild=${parts[3]:-0}" \
         "/O$(cygpath -w "$DEPLOY")" \
-        "/FThrone-$TAG-windows-universal-installer" \
+        "/FOryxN-windows-universal-installer" \
         "$(cygpath -w "$ROOT/script/windows_installer.iss")"
 }
 
-# Hard links give the archive its Throne/ root without moving a dir other tasks still read.
+# Hard links give the archive its OryxN/ root without moving a dir other tasks still read.
 zip_dir() {
     mkdir -p "$WORK/$2"
-    cp -al "$DEPLOY/$1" "$WORK/$2/Throne"
+    cp -al "$DEPLOY/$1" "$WORK/$2/OryxN"
     cd "$WORK/$2"
     if command -v zip >/dev/null; then
-        zip -q -r "$DEPLOY/Throne-$TAG-$2.zip" Throne
+        zip -q -r "$DEPLOY/OryxN-$2.zip" OryxN
     else
         # Windows runners ship 7-Zip but not Info-ZIP.
-        7z a -tzip -mx=5 -bd -bso0 "$DEPLOY/Throne-$TAG-$2.zip" Throne
+        7z a -tzip -mx=5 -bd -bso0 "$DEPLOY/OryxN-$2.zip" OryxN
     fi
 }
 
 zip_app() {
-    mkdir -p "$WORK/$2/Throne"
-    mv "$DEPLOY/$1/Throne.app" "$WORK/$2/Throne/"
+    mkdir -p "$WORK/$2/OryxN"
+    cp -a "$DEPLOY/$1/OryxN.app" "$WORK/$2/OryxN/"
     cd "$WORK/$2"
-    zip -q --symlinks -r "$DEPLOY/Throne-$TAG-$2.zip" Throne
+    zip -q --symlinks -r "$DEPLOY/OryxN-$2.zip" OryxN
 }
 
 zip_debug() {
@@ -102,8 +102,8 @@ windows)
     ;;
 linux-amd64 | linux-arm64)
     arch="${TARGET#linux-}"
-    untar "linux-$arch" --exclude=Throne.debug
-    # The zip and the packages carry thronectl next to Throne; the packages link it into /usr/bin.
+    untar "linux-$arch" --exclude=OryxN.debug
+    # The zip and the packages carry thronectl next to OryxN; the packages link it into /usr/bin.
     install -m 0755 "${THRONECTL:?set THRONECTL to a linux/$arch thronectl}" "$DEPLOY/linux-$arch/thronectl"
     TASKS=(
         "deb-$arch pack_deb $arch"
@@ -112,26 +112,27 @@ linux-amd64 | linux-arm64)
     )
     ;;
 macos)
-    untar 'darwin*' --exclude=Throne.dSYM
+    untar 'darwin*' --exclude=OryxN.dSYM
     TASKS=(
         "zip-macos-arm64 zip_app darwin-arm64 macos-arm64"
         "zip-macos-amd64 zip_app darwin-amd64 macos-amd64"
+        "zip-macoslegacy-amd64 zip_app darwin-amd64 macoslegacy-amd64"
     )
     ;;
 debug)
-    untar linux-amd64 --wildcards '*/Throne.debug'
-    untar linux-arm64 --wildcards '*/Throne.debug'
-    untar 'windows*' --wildcards '*/Throne.pdb'
-    untar 'darwin*' --wildcards '*/Throne.dSYM/*'
+    untar linux-amd64 --wildcards '*/OryxN.debug'
+    untar linux-arm64 --wildcards '*/OryxN.debug'
+    untar 'windows*' --wildcards '*/OryxN.pdb'
+    untar 'darwin*' --wildcards '*/OryxN.dSYM/*'
     cd "$DEPLOY"
     mkdir -p debug
-    mv linux-amd64/Throne.debug "debug/Throne-$TAG-linux-amd64.debug"
-    mv linux-arm64/Throne.debug "debug/Throne-$TAG-linux-arm64.debug"
+    mv linux-amd64/OryxN.debug "debug/OryxN-$TAG-linux-amd64.debug"
+    mv linux-arm64/OryxN.debug "debug/OryxN-$TAG-linux-arm64.debug"
     for dir in windows-amd64 windows-arm64 windows-386; do
-        mv "$dir/Throne.pdb" "debug/Throne-$TAG-$dir.pdb"
+        mv "$dir/OryxN.pdb" "debug/OryxN-$TAG-$dir.pdb"
     done
-    mv darwin-arm64/Throne.dSYM "debug/Throne-$TAG-macos-arm64.dSYM"
-    mv darwin-amd64/Throne.dSYM "debug/Throne-$TAG-macos-amd64.dSYM"
+    mv darwin-arm64/OryxN.dSYM "debug/OryxN-$TAG-macos-arm64.dSYM"
+    mv darwin-amd64/OryxN.dSYM "debug/OryxN-$TAG-macos-amd64.dSYM"
     TASKS=("debug-symbols zip_debug")
     ;;
 *)

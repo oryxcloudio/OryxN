@@ -154,8 +154,8 @@ void DialogIntegration::setupApiTab()
     ui->api_admin_lan->setChecked(settings.remote_api_admin_lan);
     ui->api_key->setText(savedApiKey);
     if (ui->api_enable->isChecked() && savedApiKey.isEmpty()) ui->api_key->setText(RemoteApi::KeyToText(RemoteApi::GenerateKey()));
-    ui->api_help->setText(tr("Scripts connect with thronectl or the Throne API library.").toHtmlEscaped()
-                          + QStringLiteral("<br><a href=\"https://github.com/throneproj/Throne-api\">https://github.com/throneproj/Throne-api</a>"));
+    ui->api_help->setText(tr("Scripts connect with thronectl or the OryxN API library.").toHtmlEscaped()
+                          + QStringLiteral("<br><a href=\"https://github.com/oryxcloudio/OryxN\">https://github.com/oryxcloudio/OryxN</a>"));
 
     auto *server = RemoteApi::Server::instance();
     ui->api_status->setText(server->statusText());
@@ -243,7 +243,7 @@ void DialogIntegration::bindCoreApiValidation()
     const QList<PortUse> ports = {
         {ui->core_box_clash_api, tr("Clash API"), [this] { return ToInt(ui->core_box_clash_api->text()); }},
         {ui->core_box_api_port, tr("sing-box API"), [this] { return ToInt(ui->core_box_api_port->text()); }},
-        {ui->api_port, tr("Throne API"), [this]() -> std::optional<qint64> {
+        {ui->api_port, tr("OryxN API"), [this]() -> std::optional<qint64> {
              if (!ui->api_enable->isChecked()) return std::nullopt;
              return ui->api_port->value();
          }},

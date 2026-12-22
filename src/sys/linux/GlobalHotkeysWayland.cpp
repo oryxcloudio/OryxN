@@ -14,7 +14,7 @@
 
 namespace {
     // Hand-written tables and requests: wayland-scanner's code calls wl_proxy_marshal_flags (libwayland 1.20), which
-    // would keep Throne from starting on Debian 10 and Ubuntu 20.04, X11 sessions included.
+    // would keep OryxN from starting on Debian 10 and Ubuntu 20.04, X11 sessions included.
     const wl_interface *kNoTypes[] = {nullptr, nullptr};
     const wl_interface *kSeatTypes[] = {&wl_seat_interface};
     const wl_interface *kSerialTypes[] = {nullptr, &wl_seat_interface};

@@ -20,7 +20,7 @@ DIST="$(cd "$(dirname "$0")/../dist/linux" && pwd)"
 # openSUSE all provide under their own package names. glibc's libraries come with the floor below, and the GTK theme
 # plugin stays optional: Qt skips it where GTK is missing.
 DEPENDS="Requires: ca-certificates"
-for lib in $( (find "$SRC_DIR" -type f ! -name Throne.debug ! -name libqgtk3.so -exec readelf -d -W {} + 2>/dev/null || true) \
+for lib in $( (find "$SRC_DIR" -type f ! -name OryxN.debug ! -name libqgtk3.so -exec readelf -d -W {} + 2>/dev/null || true) \
     | sed -n 's/.*(NEEDED).*\[\(.*\)\]$/\1/p' | sort -u); do
     case "$lib" in ld-linux* | libc.so.* | libm.so.* | libdl.so.* | libpthread.so.* | librt.so.* | libresolv.so.* | libutil.so.*) continue ;; esac
     [ -e "$SRC_DIR/usr/lib/$lib" ] || DEPENDS+=$'\n'"Requires: $lib()(64bit)"
@@ -28,7 +28,7 @@ done
 
 # AutoReqProv is off, so the glibc floor comes from the highest GLIBC_ symbol version any packed ELF file needs (readelf
 # skips the rest).
-GLIBC_NEED=$( (find "$SRC_DIR" -type f ! -name Throne.debug -exec readelf -V -W {} + 2>/dev/null || true) \
+GLIBC_NEED=$( (find "$SRC_DIR" -type f ! -name OryxN.debug -exec readelf -V -W {} + 2>/dev/null || true) \
     | { grep -o 'GLIBC_[0-9][0-9.]*' || true; } | sed 's/^GLIBC_//' | sort -Vu | tail -n1)
 if [ -n "$GLIBC_NEED" ]; then
     DEPENDS="Requires: glibc >= $GLIBC_NEED
@@ -40,12 +40,12 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS}
 
-cat >"$WORK/Throne.desktop" <<-EOF
+cat >"$WORK/OryxN.desktop" <<-EOF
 [Desktop Entry]
-Name=Throne
+Name=OryxN
 Comment=Qt based cross-platform GUI proxy configuration manager (backend: sing-box)
-Exec=sh -c "PATH=/opt/Throne:\$PATH /opt/Throne/Throne -appdata"
-Icon=/opt/Throne/Throne.png
+Exec=sh -c "PATH=/opt/OryxN:\$PATH /opt/OryxN/OryxN -appdata"
+Icon=/opt/OryxN/OryxN.png
 Terminal=false
 Type=Application
 Categories=Network;Application;
@@ -54,8 +54,8 @@ EOF
 # Scriptlets: POSIX sh, never fail the transaction, never enable or start throne.service or throne-web.service, and
 # touch systemd only when it is running (not in a chroot or container). On upgrade the new %post runs after the new
 # files are in place.
-cat >"$WORK/Throne.spec" <<-EOF
-Name: throne
+cat >"$WORK/OryxN.spec" <<-EOF
+Name: oryxn
 Version: ${RPM_VERSION}
 Release: 1
 Summary: Qt based cross-platform GUI proxy configuration manager (backend: sing-box)
@@ -73,13 +73,13 @@ Qt based cross-platform GUI proxy configuration manager (backend: sing-box).
 
 %install
 rm -rf %{buildroot}
-mkdir -p %{buildroot}/opt/Throne
-cp -a ${SRC_DIR}/. %{buildroot}/opt/Throne/
-rm -f %{buildroot}/opt/Throne/Throne.debug
+mkdir -p %{buildroot}/opt/OryxN
+cp -a ${SRC_DIR}/. %{buildroot}/opt/OryxN/
+rm -f %{buildroot}/opt/OryxN/OryxN.debug
 mkdir -p %{buildroot}/usr/share/applications
-cp ${WORK}/Throne.desktop %{buildroot}/usr/share/applications/Throne.desktop
+cp ${WORK}/OryxN.desktop %{buildroot}/usr/share/applications/OryxN.desktop
 mkdir -p %{buildroot}/usr/bin
-ln -s /opt/Throne/thronectl %{buildroot}/usr/bin/thronectl
+ln -s /opt/OryxN/thronectl %{buildroot}/usr/bin/thronectl
 mkdir -p %{buildroot}/usr/lib/systemd/system %{buildroot}/etc/throne
 install -m 0644 ${DIST}/throne.service %{buildroot}/usr/lib/systemd/system/throne.service
 install -m 0644 ${DIST}/throne-web.service %{buildroot}/usr/lib/systemd/system/throne-web.service
@@ -87,9 +87,9 @@ install -m 0644 ${DIST}/throne.env %{buildroot}/etc/throne/throne.env
 install -m 0644 ${DIST}/throne-web.env %{buildroot}/etc/throne/web.env
 
 %files
-/opt/Throne
+/opt/OryxN
 /usr/bin/thronectl
-/usr/share/applications/Throne.desktop
+/usr/share/applications/OryxN.desktop
 /usr/lib/systemd/system/throne.service
 /usr/lib/systemd/system/throne-web.service
 %dir /etc/throne
@@ -128,6 +128,6 @@ rpmbuild -bb \
   --define "_topdir $WORK" \
   --define "_binary_payload w19T0.zstdio" \
   --target "$RPM_ARCH" \
-  "$WORK/Throne.spec"
+  "$WORK/OryxN.spec"
 
-mv "$WORK/RPMS/$RPM_ARCH/throne-${RPM_VERSION}-1.${RPM_ARCH}.rpm" "Throne-$TAG-fedora-$ARCH.rpm"
+mv "$WORK/RPMS/$RPM_ARCH/oryxn-${RPM_VERSION}-1.${RPM_ARCH}.rpm" "OryxN-fedora-$ARCH.rpm"

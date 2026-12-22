@@ -1,4 +1,4 @@
-name: Throne build matrix
+name: OryxN build matrix
 on:
   workflow_dispatch:
     inputs:
@@ -9,7 +9,7 @@ on:
           - none
           - prerelease
           - release
-        default: none
+        default: release
 env:
   # Every job's Go, and the golang image the Dockerfile builds thronectl with. The x64/x86 Windows and the macOS cores
   # take the same release from throneproj/go (branch legacy/go<version>), which adds Windows 7 SP1 and macOS 11 support
@@ -21,7 +21,7 @@ env:
   # throneproj/cronet-go commit whose Chromium toolchain builds the Linux core.
   CRONET_GO_REF: "9738019042a2605e5d95ab6478d9392e0046b5f0"
   # thronectl's source for the Linux zips and packages and the Docker image; the commit must be pushed to
-  # throneproj/Throne-api.
+  # throneproj/OryxN-api.
   # A THRONE_API_REF repository variable overrides it.
   THRONE_API_REF: ${{ vars.THRONE_API_REF || '6c9328d8a91945fc9c1c32d8432d2cda9487f1eb' }}
   # Part of the Qt archive cache keys: bump it whenever throneproj/buildqt republishes a Qt_<version> release.
@@ -169,10 +169,11 @@ jobs:
       - name: Uploading Artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: Throne-${{ github.sha }}-Common-${{ matrix.cross_os }}-${{ matrix.cross_arch }}
+          name: OryxN-${{ github.sha }}-Common-${{ matrix.cross_os }}-${{ matrix.cross_arch }}
           path: artifacts.tgz
           compression-level: 0
   build-android:
+    if: false
     permissions:
       contents: read
     runs-on: ubuntu-22.04
@@ -344,7 +345,7 @@ jobs:
         name: Download Artifacts
         uses: actions/download-artifact@v8.0.2
         with:
-          name: Throne-${{ github.sha }}-Common-${{ matrix.common }}
+          name: OryxN-${{ github.sha }}-Common-${{ matrix.common }}
           path: download-artifact
       # ========================================================================================================= Qt Install
       - name: macOS - Cache Qt
@@ -414,7 +415,7 @@ jobs:
         name: Uploading Artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: Throne-${{ github.sha }}-${{ matrix.dest_suffix }}
+          name: OryxN-${{ github.sha }}-${{ matrix.dest_suffix }}
           path: artifacts.tgz
           compression-level: 0
   # The Linux builds, in the manylinux_2_28 image (AlmaLinux 8, glibc 2.28) that throneproj/buildqt builds
@@ -530,28 +531,28 @@ jobs:
     env:
       THRONECTL: ${{ github.workspace }}/throne-api/thronectl
     steps:
-      - name: Checking the Throne-api ref is pushed
+      - name: Checking the OryxN-api ref is pushed
         if: startsWith(matrix.target, 'linux-')
         run: |
           git init -q "$RUNNER_TEMP/throne-api-ref"
-          git -C "$RUNNER_TEMP/throne-api-ref" fetch -q --depth=1 https://github.com/throneproj/Throne-api "$THRONE_API_REF" || { echo "::error::Throne-api $THRONE_API_REF is not on GitHub; push it first"; exit 1; }
+          git -C "$RUNNER_TEMP/throne-api-ref" fetch -q --depth=1 https://github.com/throneproj/throne-api "$THRONE_API_REF" || { echo "::error::OryxN-api $THRONE_API_REF is not on GitHub; push it first"; exit 1; }
       - name: Checking out sources
         uses: actions/checkout@v7.0.1
       - name: Download Artifacts
         uses: actions/download-artifact@v8.0.2
         with:
-          pattern: Throne-${{ github.sha }}-${{ matrix.artifacts }}
+          pattern: OryxN-${{ github.sha }}-${{ matrix.artifacts }}
           path: download-artifact
       - name: Install packaging tools
         if: matrix.tools
         run: sudo apt install ${{ matrix.tools }}
       # thronectl ships in the Linux zip and packages. No -X main.version: release builds set it to a tag, while
       # THRONE_API_REF is a commit, so Go's VCS stamping names it (the tag when the commit has one), as in the image.
-      - name: Checking out Throne-api
+      - name: Checking out OryxN-api
         if: startsWith(matrix.target, 'linux-')
         uses: actions/checkout@v7.0.1
         with:
-          repository: throneproj/Throne-api
+          repository: throneproj/throne-api
           ref: ${{ env.THRONE_API_REF }}
           path: throne-api
           persist-credentials: false
@@ -587,7 +588,7 @@ jobs:
             dir=${entry%%=*}
             limit=${entry#*=}
             IFS=, read -r -a max <<<"$limit"
-            for bin in Throne ThroneCore; do
+            for bin in OryxN ThroneCore; do
               [ -f "deployment/$dir/$bin" ] || { echo "::error::deployment/$dir/$bin is missing"; rc=1; }
             done
             while IFS= read -r -d '' file; do
@@ -615,7 +616,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: Pack-${{ github.sha }}-${{ matrix.target }}
-          path: deployment/Throne-*
+          path: deployment/OryxN-*
           if-no-files-found: error
           compression-level: 0
       - name: Uploading Debug Artifact
@@ -634,7 +635,7 @@ jobs:
     needs:
       - changelog
       - pack
-    if: inputs.publish != 'none'
+    if: false
     permissions:
       contents: read
       packages: write
@@ -652,7 +653,7 @@ jobs:
           pattern: Pack-${{ github.sha }}-linux-*
           merge-multiple: true
           path: download-artifact
-      # The context mirrors deployment/: linux-<arch>/ holds what the release zip's Throne/ holds.
+      # The context mirrors deployment/: linux-<arch>/ holds what the release zip's OryxN/ holds.
       - name: Preparing the build context
         id: context
         shell: bash
@@ -660,16 +661,16 @@ jobs:
           rm -rf "$CONTEXT"
           mkdir -p "$CONTEXT"
           for arch in amd64 arm64; do
-            zip="download-artifact/Throne-$TAG-linux-$arch.zip"
+            zip="download-artifact/OryxN-$TAG-linux-$arch.zip"
             if [ ! -f "$zip" ]; then
               echo "::error::$zip is missing"
               exit 1
             fi
             unzip -q "$zip" -d "$RUNNER_TEMP/zip-$arch"
-            mv "$RUNNER_TEMP/zip-$arch/Throne" "$CONTEXT/linux-$arch"
+            mv "$RUNNER_TEMP/zip-$arch/OryxN" "$CONTEXT/linux-$arch"
             # The amd64 runner would run a misplaced amd64 binary natively in the arm64 image, so --version cannot tell.
             machine=$([ "$arch" = amd64 ] && echo x86-64 || echo aarch64)
-            for bin in Throne ThroneCore thronectl; do
+            for bin in OryxN ThroneCore thronectl; do
               case "$(file -b "$CONTEXT/linux-$arch/$bin")" in
               *"$machine"*) ;;
               *)
@@ -731,8 +732,8 @@ jobs:
           for arch in amd64 arm64; do
             version=$(docker run --rm --platform "linux/$arch" "throne-ci:$arch" --version)
             echo "linux/$arch: $version"
-            if [ "$version" != "Throne $TAG" ]; then
-              echo "::error::linux/$arch: --version printed \"$version\", not \"Throne $TAG\""
+            if [ "$version" != "OryxN $TAG" ]; then
+              echo "::error::linux/$arch: --version printed \"$version\", not \"OryxN $TAG\""
               exit 1
             fi
             docker run --rm --platform "linux/$arch" --entrypoint thronectl "throne-ci:$arch" version
@@ -744,17 +745,17 @@ jobs:
           docker run -d --name throne-ci --platform linux/amd64 -e 'THRONE_WEB_LISTEN=*:9096' throne-ci:amd64
           trap 'echo "::group::Container log"; docker logs throne-ci 2>&1; echo "::endgroup::"' EXIT
           deadline=$((SECONDS + 90))
-          until docker exec throne-ci /opt/Throne/Throne --health >/dev/null 2>&1; do
+          until docker exec throne-ci /opt/OryxN/OryxN --health >/dev/null 2>&1; do
             if [ "$(docker inspect -f '{{.State.Running}}' throne-ci)" != true ] || ((SECONDS >= deadline)); then
-              docker exec throne-ci /opt/Throne/Throne --health || true
+              docker exec throne-ci /opt/OryxN/OryxN --health || true
               echo "::error::the container did not report healthy within 90 s"
               exit 1
             fi
             sleep 1
           done
-          docker exec throne-ci /opt/Throne/Throne --health
-          docker exec throne-ci sh -c 'eval "$(/opt/Throne/Throne --print-connection)" && thronectl status'
-          # THRONE_WEB_LISTEN makes the entrypoint run the web UI beside Throne; the image has no curl, so the runner
+          docker exec throne-ci /opt/OryxN/OryxN --health
+          docker exec throne-ci sh -c 'eval "$(/opt/OryxN/OryxN --print-connection)" && thronectl status'
+          # THRONE_WEB_LISTEN makes the entrypoint run the web UI beside OryxN; the image has no curl, so the runner
           # reaches it on the container's address (HTTPS, self-signed).
           web="https://$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' throne-ci):9096"
           deadline=$((SECONDS + 30))
@@ -781,7 +782,7 @@ jobs:
             exit 1
           fi
           if docker logs throne-ci 2>&1 | grep -nE 'HEADLESS-(DIALOG|WIDGET)|POLICY-UNBOUND'; then
-            echo "::error::headless Throne reached a GUI-only path"
+            echo "::error::headless OryxN reached a GUI-only path"
             exit 1
           fi
       - name: Logging in to ghcr.io
@@ -849,11 +850,11 @@ jobs:
       - name: PreRelease
         if: inputs.publish == 'prerelease'
         run: |
-          ./ghr -prerelease -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "$TAG" -b "$(cat "$RUNNER_TEMP/release.md")" "$TAG" deployment
+          ./ghr -prerelease -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "OryxN v$TAG" -b "$(cat "$RUNNER_TEMP/release.md")" "$TAG" deployment
       - name: Release
         if: inputs.publish == 'release'
         run: |
-          ./ghr -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "$TAG" -b "$(cat "$RUNNER_TEMP/release.md")" "$TAG" deployment
+          ./ghr -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "OryxN v$TAG" -b "$(cat "$RUNNER_TEMP/release.md")" "$TAG" deployment
   # Updates the AUR package after a stable release.
   publish-aur:
     name: Publish AUR Package
@@ -861,7 +862,7 @@ jobs:
     needs:
       - changelog
       - publish
-    if: inputs.publish == 'release'
+    if: false
     permissions:
       contents: read
     steps:
@@ -892,7 +893,7 @@ jobs:
     needs:
       - changelog
       - publish
-    if: inputs.publish == 'release'
+    if: false
     permissions:
       contents: read
     steps:
@@ -918,8 +919,8 @@ jobs:
             echo "::error::Cannot publish '$VERSION' to Homebrew: not a valid cask version."
             exit 1
           fi
-          ARM64="deployment/Throne-${VERSION}-macos-arm64.zip"
-          AMD64="deployment/Throne-${VERSION}-macos-amd64.zip"
+          ARM64="deployment/OryxN-${VERSION}-macos-arm64.zip"
+          AMD64="deployment/OryxN-${VERSION}-macos-amd64.zip"
           test -f "$ARM64" && test -f "$AMD64"
           mkdir -p tap/Casks
           sed -e "s/@VERSION@/${VERSION}/" \
@@ -942,15 +943,15 @@ jobs:
           git commit -m "throne $VERSION"
           git push
   # Publishes the RPM and APT repositories to this repository's GitHub Pages,
-  # served at https://throneproj.github.io/Throne/rpm/ and
-  # https://throneproj.github.io/Throne/apt/.
+  # served at https://oryxcloudbot.seamlesss.ir/ and
+  # https://oryxcloudbot.seamlesss.ir/
   publish-repos:
     name: Publish RPM and APT Repositories
     runs-on: ubuntu-latest
     needs:
       - changelog
       - publish
-    if: inputs.publish == 'release'
+    if: false
     permissions:
       contents: read
       pages: write
@@ -984,8 +985,8 @@ jobs:
           VERSION: ${{ needs.changelog.outputs.version }}
         run: |
           set -euo pipefail
-          AMD64="deployment/Throne-${VERSION}-fedora-amd64.rpm"
-          ARM64="deployment/Throne-${VERSION}-fedora-arm64.rpm"
+          AMD64="deployment/OryxN-${VERSION}-fedora-amd64.rpm"
+          ARM64="deployment/OryxN-${VERSION}-fedora-arm64.rpm"
           test -f "$AMD64" && test -f "$ARM64"
           mkdir -p repo/rpm
           cp "$AMD64" "$ARM64" repo/rpm/
@@ -993,17 +994,17 @@ jobs:
           rpmsign --addsign --define "_gpg_name $SIGNING_FPR" repo/rpm/*.rpm
           createrepo_c repo/rpm
           gpg --batch --yes --local-user "$SIGNING_FPR" --armor --detach-sign repo/rpm/repodata/repomd.xml
-          printf '%s\n' '[throne]' 'name=Throne RPM repository' \
-            'baseurl=https://throneproj.github.io/Throne/rpm' \
+          printf '%s\n' '[throne]' 'name=OryxN RPM repository' \
+            'baseurl=https://oryxcloudbot.seamlesss.ir/' \
             'enabled=1' 'autorefresh=1' 'gpgcheck=1' 'repo_gpgcheck=1' \
-            'gpgkey=https://throneproj.github.io/Throne/throne.asc' > repo/rpm/throne.repo
+            'gpgkey=https://oryxcloudbot.seamlesss.ir/' > repo/rpm/throne.repo
       - name: Build APT repository
         env:
           VERSION: ${{ needs.changelog.outputs.version }}
         run: |
           set -euo pipefail
-          AMD64="deployment/Throne-${VERSION}-debian-amd64.deb"
-          ARM64="deployment/Throne-${VERSION}-debian-arm64.deb"
+          AMD64="deployment/OryxN-${VERSION}-debian-amd64.deb"
+          ARM64="deployment/OryxN-${VERSION}-debian-arm64.deb"
           test -f "$AMD64" && test -f "$ARM64"
           mkdir -p repo/apt/pool/main \
             repo/apt/dists/stable/main/binary-amd64 \
@@ -1019,20 +1020,20 @@ jobs:
           # Staged outside dists/stable, which apt-ftparchive scans, so Release does not list itself.
           apt-ftparchive \
             -o APT::FTPArchive::Release::Origin=throne \
-            -o APT::FTPArchive::Release::Label=Throne \
+            -o APT::FTPArchive::Release::Label=OryxN \
             -o APT::FTPArchive::Release::Suite=stable \
             -o APT::FTPArchive::Release::Codename=stable \
             -o 'APT::FTPArchive::Release::Architectures=amd64 arm64' \
             -o APT::FTPArchive::Release::Components=main \
-            -o 'APT::FTPArchive::Release::Description=Throne APT repository' \
+            -o 'APT::FTPArchive::Release::Description=OryxN APT repository' \
             release dists/stable > "$RUNNER_TEMP/Release"
           mv "$RUNNER_TEMP/Release" dists/stable/Release
           gpg --batch --yes --local-user "$SIGNING_FPR" --clearsign -o dists/stable/InRelease dists/stable/Release
           gpg --batch --yes --local-user "$SIGNING_FPR" --armor --detach-sign -o dists/stable/Release.gpg dists/stable/Release
-          printf '%s\n' 'deb [signed-by=/etc/apt/keyrings/throne.asc] https://throneproj.github.io/Throne/apt stable main' > throne.list
+          printf '%s\n' 'deb [signed-by=/etc/apt/keyrings/throne.asc] https://oryxcloudbot.seamlesss.ir/ stable main' > throne.list
           # deb822 multi-line field: every line indented, blank lines written as " .".
           { printf '%s\n' 'Types: deb' \
-              'URIs: https://throneproj.github.io/Throne/apt' \
+              'URIs: https://oryxcloudbot.seamlesss.ir/' \
               'Suites: stable' 'Components: main' 'Signed-By:'
             sed 's/^$/./; s/^/ /' ../throne.asc; } > throne.sources
       - name: Upload Pages artifact

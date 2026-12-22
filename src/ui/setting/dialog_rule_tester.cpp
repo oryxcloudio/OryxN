@@ -502,19 +502,19 @@ QString DialogRuleTester::originLabel(const Configs::RouteRuleOrigin &origin, co
         case Kind::RawRule:
             return tr("Raw rule %1").arg(origin.profileRule + 1);
         case Kind::XrayBridge:
-            return tr("Xray bridge (Throne)");
+            return tr("Xray bridge (OryxN)");
         case Kind::ExtraCore:
-            return tr("Extra Core goes direct (Throne)");
+            return tr("Extra Core goes direct (OryxN)");
         case Kind::SystemDns:
-            return tr("System DNS (Throne)");
+            return tr("System DNS (OryxN)");
         case Kind::Sniff:
-            return tr("Sniff (Throne)");
+            return tr("Sniff (OryxN)");
         case Kind::Resolve:
-            return tr("Domain resolve (Throne)");
+            return tr("Domain resolve (OryxN)");
         case Kind::DnsHijack:
-            return tr("DNS hijack (Throne)");
+            return tr("DNS hijack (OryxN)");
         case Kind::DnsInboundReject:
-            return tr("DNS inbound guard (Throne)");
+            return tr("DNS inbound guard (OryxN)");
         case Kind::AdBlock:
             return tr("AdBlock");
         case Kind::EndpointGate: {
@@ -523,16 +523,16 @@ QString DialogRuleTester::originLabel(const Configs::RouteRuleOrigin &origin, co
             return tr("Endpoint: %1").arg(name);
         }
         case Kind::L3Bridge: {
-            if (origin.profileRule < 0) return tr("L3 bridge direct (Throne)");
+            if (origin.profileRule < 0) return tr("L3 bridge direct (OryxN)");
             const auto source = names.rawProfile        ? tr("raw rule %1").arg(origin.profileRule + 1)
                                 : origin.name.isEmpty() ? tr("rule %1").arg(origin.profileRule + 1)
                                                         : tr("“%1”").arg(origin.name);
             return tr("L3 bridge copy of %1").arg(source);
         }
         case Kind::TunnelGate:
-            return tr("Tunnel gate (Throne)");
+            return tr("Tunnel gate (OryxN)");
         case Kind::BlockFinal:
-            return tr("Block the rest (Throne)");
+            return tr("Block the rest (OryxN)");
     }
     return {};
 }

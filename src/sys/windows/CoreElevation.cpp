@@ -98,7 +98,7 @@ namespace Sys::CoreElevation {
             }
             CoTaskMemFree(raw);
             if (programFiles.isEmpty()) return {};
-            return QDir::toNativeSeparators(QDir::cleanPath(programFiles)) + "\\Throne Core";
+            return QDir::toNativeSeparators(QDir::cleanPath(programFiles)) + "\\OryxN Core";
         }
 
         CoreElevationInstall coreElevationInstallFor(const QString &throneExe, const QString &core, const QString &sid) {
@@ -110,7 +110,7 @@ namespace Sys::CoreElevation {
             // The autorun task's naming scheme, so one install of one user maps to one task and one folder.
             const QString seed = QDir::cleanPath(throneExe).toLower() + "|" + sid;
             const QString key = QString::fromLatin1(QCryptographicHash::hash(seed.toUtf8(), QCryptographicHash::Md5).toHex().left(8));
-            install.taskName = "Throne Core " + key;
+            install.taskName = "OryxN Core " + key;
             const QString base = coreElevationBaseDir();
             if (!base.isEmpty() && !sid.isEmpty()) {
                 install.grantDir = base + "\\" + key;
@@ -417,14 +417,14 @@ namespace Sys::CoreElevation {
 
         // Runs while the GUI still waits on this helper: everything that can fail early is done here, the rest in finish-update.
         int coreElevationStartUpdate(const CoreElevationInstall &install, const QString &zipPath, qint64 guiPid) {
-            const QString zip = install.dir + "\\Throne.zip";
+            const QString zip = install.dir + "\\OryxN.zip";
             if (QDir::cleanPath(zipPath).compare(QDir::cleanPath(zip), Qt::CaseInsensitive) != 0
                 && !CopyFileW(qUtf16Printable(zipPath), qUtf16Printable(zip), FALSE)) return HelperUpdaterFailed;
             if (!CopyFileW(qUtf16Printable(install.dir + "\\updater.exe"), qUtf16Printable(install.dir + "\\updater.old"), FALSE)) {
                 return HelperUpdaterFailed;
             }
             const bool granted = coreElevationTaskExists(install.taskName) || coreElevationExists(install.grantDir + "\\grant.json");
-            // Run from the install dir, the waiting helper would keep Throne.exe and its DLLs mapped, and the updater could not replace them.
+            // Run from the install dir, the waiting helper would keep OryxN.exe and its DLLs mapped, and the updater could not replace them.
             if (!coreElevationRemoveDir(install.updateDir) || !coreElevationMakeDir(coreElevationBaseDir())
                 || !coreElevationMakeDir(install.updateDir) || !coreElevationCopyModules(install.dir, install.updateDir)) {
                 return HelperUpdaterFailed;
@@ -610,7 +610,7 @@ namespace Sys::CoreElevation {
             if (!ok || guiPid <= 0 || args.at(2).isEmpty()) return HelperBadArguments;
             return coreElevationStartUpdate(coreElevationLocalInstall(sid), QDir::toNativeSeparators(args.at(2)), guiPid);
         }
-        // finish-update <sid> <install Throne.exe> <inherited GUI handle> <1 when a grant existed>: this process is a copy outside it.
+        // finish-update <sid> <install OryxN.exe> <inherited GUI handle> <1 when a grant existed>: this process is a copy outside it.
         const QString installExe = args.at(2);
         const quint64 gui = args.at(3).toULongLong(&ok);
         if (!ok || installExe.isEmpty()) return HelperBadArguments;

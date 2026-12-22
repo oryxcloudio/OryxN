@@ -114,7 +114,7 @@ namespace Configs {
         if (isAdminCache >= 0 && !forceRenew) return isAdminCache;
 
 #ifdef Q_OS_WIN
-        // The core inherits an elevated Throne's token.
+        // The core inherits an elevated OryxN's token.
         if (Windows_IsInAdmin()) {
             isAdminCache = 1;
             return true;

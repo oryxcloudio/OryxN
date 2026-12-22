@@ -797,8 +797,8 @@ How to update?</source>
         <translation>دانلود متوقف شد: به مدت %1 ثانیه داده‌ای دریافت نشد.</translation>
     </message>
     <message>
-        <source>Throne needs at least one group.</source>
-        <translation>Throne دست‌کم به یک گروه نیاز دارد.</translation>
+        <source>OryxN needs at least one group.</source>
+        <translation>OryxN دست‌کم به یک گروه نیاز دارد.</translation>
     </message>
     <message>
         <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
@@ -933,12 +933,12 @@ How to update?</source>
         <translation>شناخته‌شده به‌عنوان %1</translation>
     </message>
     <message>
-        <source>The custom Xray config uses the tag &quot;%1&quot;, which Throne also generates for another Xray profile; rename it in the custom config</source>
-        <translation>پیکربندی سفارشی Xray از برچسب «%1» استفاده می‌کند که Throne آن را برای یک نمایهٔ Xray دیگر هم می‌سازد؛ نام آن را در پیکربندی سفارشی تغییر دهید</translation>
+        <source>The custom Xray config uses the tag &quot;%1&quot;, which OryxN also generates for another Xray profile; rename it in the custom config</source>
+        <translation>پیکربندی سفارشی Xray از برچسب «%1» استفاده می‌کند که OryxN آن را برای یک نمایهٔ Xray دیگر هم می‌سازد؛ نام آن را در پیکربندی سفارشی تغییر دهید</translation>
     </message>
     <message>
-        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which Throne generates for another Xray profile; make the selector more specific in the custom config</source>
-        <translation>انتخابگر «%1» در پیکربندی سفارشی Xray با «%2» هم تطبیق دارد که Throne آن را برای یک نمایهٔ Xray دیگر می‌سازد؛ انتخابگر را در پیکربندی سفارشی دقیق‌تر کنید</translation>
+        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which OryxN generates for another Xray profile; make the selector more specific in the custom config</source>
+        <translation>انتخابگر «%1» در پیکربندی سفارشی Xray با «%2» هم تطبیق دارد که OryxN آن را برای یک نمایهٔ Xray دیگر می‌سازد؛ انتخابگر را در پیکربندی سفارشی دقیق‌تر کنید</translation>
     </message>
     <message>
         <source>These groups use a profile being deleted as their front or landing proxy. It will be removed from them, so they will connect without it:</source>
@@ -965,8 +965,8 @@ How to update?</source>
         <translation>دو مورد از این تنظیمات از یک پورت استفاده می‌کنند. پورت دیگری انتخاب کنید و دوباره تلاش کنید.</translation>
     </message>
     <message>
-        <source>Throne is shutting down, so the settings were not saved.</source>
-        <translation>Throne در حال بسته شدن است، بنابراین تنظیمات ذخیره نشد.</translation>
+        <source>OryxN is shutting down, so the settings were not saved.</source>
+        <translation>OryxN در حال بسته شدن است، بنابراین تنظیمات ذخیره نشد.</translation>
     </message>
     <message>
         <source>the routing profiles are open for editing</source>
@@ -987,12 +987,12 @@ How to update?</source>
     <message>
         <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
 
-Windows then ignores the adapter binding that keeps Throne&apos;s own connections out of the Tun, so they loop back into it and fail.
+Windows then ignores the adapter binding that keeps OryxN&apos;s own connections out of the Tun, so they loop back into it and fail.
 
 To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
         <translation>فورواردینگ IPv4 برای آداپتور شبکهٔ «%1» روشن است، معمولاً چون هات‌اسپات موبایل یا اشتراک‌گذاری اتصال اینترنت (ICS) آن را به اشتراک گذاشته است.
 
-در این حالت ویندوز بایند شدن به آداپتور را که اتصال‌های خود Throne را بیرون از Tun نگه می‌دارد نادیده می‌گیرد، پس این اتصال‌ها دوباره وارد Tun می‌شوند و شکست می‌خورند.
+در این حالت ویندوز بایند شدن به آداپتور را که اتصال‌های خود OryxN را بیرون از Tun نگه می‌دارد نادیده می‌گیرد، پس این اتصال‌ها دوباره وارد Tun می‌شوند و شکست می‌خورند.
 
 برای رفع این مشکل، هات‌اسپات را به‌جای «%1» از آداپتور throne-tun به اشتراک بگذارید (Settings &gt; Mobile hotspot &gt; Share my internet connection from)، یا هنگام استفاده از حالت Tun هات‌اسپات را خاموش کنید.</translation>
     </message>
@@ -1001,12 +1001,12 @@ To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&q
         <translation>DNS سیستم بازگردانده نشد</translation>
     </message>
     <message>
-        <source>After Tun stopped, Throne could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
+        <source>After Tun stopped, OryxN could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
 
-Throne keeps retrying in the background, and restarting Throne retries as well.</source>
-        <translation>پس از توقف Tun، Throne نتوانست سرورهای DNS این سرویس‌های شبکه را بازگرداند: %1. تا زمان بازگردانی، ممکن است وب‌سایت‌ها باز نشوند.
+OryxN keeps retrying in the background, and restarting OryxN retries as well.</source>
+        <translation>پس از توقف Tun، OryxN نتوانست سرورهای DNS این سرویس‌های شبکه را بازگرداند: %1. تا زمان بازگردانی، ممکن است وب‌سایت‌ها باز نشوند.
 
-Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌اندازی دوباره Throne هم دوباره تلاش می‌کند.</translation>
+OryxN در پس‌زمینه دوباره تلاش می‌کند و راه‌اندازی دوباره OryxN هم دوباره تلاش می‌کند.</translation>
     </message>
     <message>
         <source>No profile can be used to build the routing configuration: add a proxy profile first.</source>
@@ -1140,8 +1140,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
 <context>
     <name>DialogAbout</name>
     <message>
-        <source>About Throne</source>
-        <translation>درباره Throne</translation>
+        <source>About OryxN</source>
+        <translation>درباره OryxN</translation>
     </message>
     <message>
         <source>Version:</source>
@@ -1152,8 +1152,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation>ابزار متن‌باز و چندسکویی مدیریت پروکسی برای دسکتاپ که به‌عنوان جانشین Nekoray توسعه یافته است.</translation>
     </message>
     <message>
-        <source>Support Throne</source>
-        <translation>حمایت از Throne</translation>
+        <source>Support OryxN</source>
+        <translation>حمایت از OryxN</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -1171,8 +1171,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation>به‌روزرسانی</translation>
     </message>
     <message>
-        <source>Throne %1 is available, you are using %2.</source>
-        <translation>نسخه %1 از Throne در دسترس است، نسخه فعلی شما %2 است.</translation>
+        <source>OryxN %1 is available, you are using %2.</source>
+        <translation>نسخه %1 از OryxN در دسترس است، نسخه فعلی شما %2 است.</translation>
     </message>
     <message>
         <source>Release notes are unavailable.</source>
@@ -1476,8 +1476,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation>عمومی</translation>
     </message>
     <message>
-        <source>Ignore TLS errors in Throne&apos;s own requests</source>
-        <translation>نادیده گرفتن خطاهای TLS در درخواست‌های خود Throne</translation>
+        <source>Ignore TLS errors in OryxN&apos;s own requests</source>
+        <translation>نادیده گرفتن خطاهای TLS در درخواست‌های خود OryxN</translation>
     </message>
     <message>
         <source>Latency</source>
@@ -1524,8 +1524,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation>راه‌اندازی مجدد پروکسی هنگام خاموش شدن پروکسی سیستم</translation>
     </message>
     <message>
-        <source>Send Throne&apos;s own requests through the proxy</source>
-        <translation>ارسال درخواست‌های خود Throne از طریق پروکسی</translation>
+        <source>Send OryxN&apos;s own requests through the proxy</source>
+        <translation>ارسال درخواست‌های خود OryxN از طریق پروکسی</translation>
     </message>
     <message>
         <source>Speed Test</source>
@@ -1540,8 +1540,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation>اشتراک‌ها</translation>
     </message>
     <message>
-        <source>Throne API</source>
-        <translation>Throne API</translation>
+        <source>OryxN API</source>
+        <translation>OryxN API</translation>
     </message>
     <message>
         <source>Updates and Downloads</source>
@@ -4572,7 +4572,7 @@ Error: %1</source>
         <translation>ناتوانی در ضبط صفحه</translation>
     </message>
     <message>
-        <source>Please run Throne as admin</source>
+        <source>Please run OryxN as admin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4624,8 +4624,8 @@ Error: %1</source>
         <translation>فایل‌های داده‌های جغرافیایی در حال دانلود هستند.</translation>
     </message>
     <message>
-        <source>Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.</source>
-        <translation>تا زمانی که یک Throne پس‌زمینه (PID %1) از همین نصب اجرا می‌شود، به‌روزرسانی در دسترس نیست؛ ابتدا آن را متوقف کنید.</translation>
+        <source>Update is unavailable while a background OryxN (PID %1) runs from this installation; stop it first.</source>
+        <translation>تا زمانی که یک OryxN پس‌زمینه (PID %1) از همین نصب اجرا می‌شود، به‌روزرسانی در دسترس نیست؛ ابتدا آن را متوقف کنید.</translation>
     </message>
     <message>
         <source>Kill switch is blocking traffic</source>
@@ -4658,14 +4658,14 @@ Error: %1</source>
     <message>
         <source>Tun mode and the kill switch need the core to run with administrator rights.
 
-Grant them once with a Windows confirmation; Throne itself keeps running as a standard user.</source>
+Grant them once with a Windows confirmation; OryxN itself keeps running as a standard user.</source>
         <translation>حالت Tun و کیل سوییچ نیاز دارند که هسته با دسترسی مدیر اجرا شود.
 
-یک بار با تأیید ویندوز این دسترسی را بدهید؛ خود Throne همچنان به‌عنوان کاربر عادی اجرا می‌شود.</translation>
+یک بار با تأیید ویندوز این دسترسی را بدهید؛ خود OryxN همچنان به‌عنوان کاربر عادی اجرا می‌شود.</translation>
     </message>
     <message>
-        <source>The update was cancelled, Throne keeps running</source>
-        <translation>به‌روزرسانی لغو شد، Throne به کار خود ادامه می‌دهد</translation>
+        <source>The update was cancelled, OryxN keeps running</source>
+        <translation>به‌روزرسانی لغو شد، OryxN به کار خود ادامه می‌دهد</translation>
     </message>
     <message>
         <source>Service check</source>
@@ -4694,14 +4694,14 @@ Grant them once with a Windows confirmation; Throne itself keeps running as a st
     <message>
         <source>The core did not get administrator rights, although they were granted. The log shows why.
 
-Start the core again, or restart Throne as administrator to use Tun mode and the kill switch.</source>
+Start the core again, or restart OryxN as administrator to use Tun mode and the kill switch.</source>
         <translation>هسته با وجود اعطای دسترسی، با دسترسی مدیر اجرا نشد. علت در گزارش آمده است.
 
-هسته را دوباره اجرا کنید، یا برای استفاده از حالت Tun و کیل سوییچ، Throne را با دسترسی مدیر دوباره اجرا کنید.</translation>
+هسته را دوباره اجرا کنید، یا برای استفاده از حالت Tun و کیل سوییچ، OryxN را با دسترسی مدیر دوباره اجرا کنید.</translation>
     </message>
     <message>
-        <source>Throne can restart as administrator instead.</source>
-        <translation>به‌جای آن می‌توانید Throne را با دسترسی مدیر دوباره اجرا کنید.</translation>
+        <source>OryxN can restart as administrator instead.</source>
+        <translation>به‌جای آن می‌توانید OryxN را با دسترسی مدیر دوباره اجرا کنید.</translation>
     </message>
     <message>
         <source>Restart as administrator</source>
@@ -6332,8 +6332,8 @@ Remove that endpoint from this routing profile as well?</source>
 <context>
     <name>Engine::CoreSupervisor</name>
     <message>
-        <source>Throne could not open the local channel the core connects to (%1), so no profile can start.</source>
-        <translation>Throne نتوانست کانال محلی‌ای را که هسته به آن وصل می‌شود باز کند (%1)، بنابراین هیچ نمایه‌ای نمی‌تواند شروع شود.</translation>
+        <source>OryxN could not open the local channel the core connects to (%1), so no profile can start.</source>
+        <translation>OryxN نتوانست کانال محلی‌ای را که هسته به آن وصل می‌شود باز کند (%1)، بنابراین هیچ نمایه‌ای نمی‌تواند شروع شود.</translation>
     </message>
     <message>
         <source>Core unavailable</source>
@@ -6535,8 +6535,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>فهرست IP ریزالورها به نصب دیگری تعلق دارد، بنابراین وارد نشد.</translation>
     </message>
     <message>
-        <source>Throne does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
-        <translation>Throne از روش انتقال Xray «%1» پشتیبانی نمی‌کند. از raw، xhttp، ws، httpupgrade، grpc، kcp یا xdrive استفاده کنید.</translation>
+        <source>OryxN does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
+        <translation>OryxN از روش انتقال Xray «%1» پشتیبانی نمی‌کند. از raw، xhttp، ws، httpupgrade، grpc، kcp یا xdrive استفاده کنید.</translation>
     </message>
     <message>
         <source>Must be at least the MTU (%1).</source>
@@ -6903,8 +6903,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Xray در کنار extra فقط host، path و mode را می‌خواند، بنابراین این کلیدها نادیده گرفته شدند.</translation>
     </message>
     <message>
-        <source>sing-box cannot send the raw TCP HTTP header over TLS, and Throne runs %1 only on sing-box.</source>
-        <translation>sing-box نمی‌تواند سرآیند خام HTTP روی TCP را از طریق TLS بفرستد، و Throne پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
+        <source>sing-box cannot send the raw TCP HTTP header over TLS, and OryxN runs %1 only on sing-box.</source>
+        <translation>sing-box نمی‌تواند سرآیند خام HTTP روی TCP را از طریق TLS بفرستد، و OryxN پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
     </message>
     <message>
         <source>sing-box&apos;s SOCKS outbound cannot run over TLS.</source>
@@ -6923,8 +6923,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>%1 این دستگاه را رد کرد، چون سقف تعداد دستگاه‌های اشتراک پر شده است؛ بنابراین گروه بدون تغییر ماند. یک دستگاه را در پنل یا ربات ارائه‌دهنده حذف کنید، سپس گروه را به‌روزرسانی کنید.</translation>
     </message>
     <message>
-        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. Throne sends it only for the subscriptions you allow.</source>
-        <translation>%1 نمایه‌هایش را فقط به برنامه‌هایی می‌دهد که شناسهٔ این دستگاه (HWID) را بفرستند، بنابراین گروه بدون تغییر ماند. Throne آن را فقط برای اشتراک‌هایی می‌فرستد که شما اجازه داده‌اید.</translation>
+        <source>%1 serves its profiles only to apps that send this device&apos;s ID (HWID), so the group was left unchanged. OryxN sends it only for the subscriptions you allow.</source>
+        <translation>%1 نمایه‌هایش را فقط به برنامه‌هایی می‌دهد که شناسهٔ این دستگاه (HWID) را بفرستند، بنابراین گروه بدون تغییر ماند. OryxN آن را فقط برای اشتراک‌هایی می‌فرستد که شما اجازه داده‌اید.</translation>
     </message>
     <message>
         <source>A realm link carries the Hysteria password in its auth parameter, and it is missing.</source>
@@ -6953,8 +6953,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>هر پرس‌وجو %1 بایت حمل می‌کرد، کمتر از %2 بایتی که تونل نیاز دارد: از دامنهٔ کوتاه‌تر استفاده کنید.</translation>
     </message>
     <message>
-        <source>Ignored; Throne opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
-        <translation>نادیده گرفته شد؛ Throne تونل WARP را با درخواست خود Cloudflare و بدون سرآیند، میزبان یا مسیر سفارشی باز می‌کند.</translation>
+        <source>Ignored; OryxN opens a WARP tunnel with Cloudflare&apos;s own request, without custom headers, host or path.</source>
+        <translation>نادیده گرفته شد؛ OryxN تونل WARP را با درخواست خود Cloudflare و بدون سرآیند، میزبان یا مسیر سفارشی باز می‌کند.</translation>
     </message>
     <message>
         <source>Its packetSize turns the link&apos;s salamander obfuscation into gecko, as Xray runs it.</source>
@@ -7031,16 +7031,16 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
-        <source>The configuration holds only a hashed password; Throne needs the password itself.</source>
-        <translation>پیکربندی فقط هش کلمه عبور را دارد؛ Throne به خود کلمه عبور نیاز دارد.</translation>
+        <source>The configuration holds only a hashed password; OryxN needs the password itself.</source>
+        <translation>پیکربندی فقط هش کلمه عبور را دارد؛ OryxN به خود کلمه عبور نیاز دارد.</translation>
     </message>
     <message>
         <source>The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</source>
         <translation>پیوند کلید دستگاه WARP ندارد. به‌جای آن، یک نمایهٔ MASQUE بسازید و از «Generate WARP identity» استفاده کنید.</translation>
     </message>
     <message>
-        <source>The link lets the app pick a WARP endpoint; Throne uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
-        <translation>پیوند انتخاب نقطهٔ پایانی WARP را به برنامه می‌سپارد؛ Throne از %1:%2 استفاده می‌کند. اگر وصل نشد، در ویرایشگر از «یافتن نقطهٔ پایانی WARP» استفاده کنید.</translation>
+        <source>The link lets the app pick a WARP endpoint; OryxN uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
+        <translation>پیوند انتخاب نقطهٔ پایانی WARP را به برنامه می‌سپارد؛ OryxN از %1:%2 استفاده می‌کند. اگر وصل نشد، در ویرایشگر از «یافتن نقطهٔ پایانی WARP» استفاده کنید.</translation>
     </message>
     <message>
         <source>The mode is used only by Snell v6; set the version to 6 or remove the mode.</source>
@@ -7097,8 +7097,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>این پیوند %1:// هیچ نشانی اشتراک http یا https ندارد.</translation>
     </message>
     <message>
-        <source>This %1:// link is encrypted for that app, so Throne cannot read it. Ask your provider for the plain subscription URL.</source>
-        <translation>این پیوند %1:// برای همان برنامه رمزگذاری شده است، بنابراین Throne نمی‌تواند آن را بخواند. نشانی سادهٔ اشتراک را از ارائه‌دهنده‌تان بخواهید.</translation>
+        <source>This %1:// link is encrypted for that app, so OryxN cannot read it. Ask your provider for the plain subscription URL.</source>
+        <translation>این پیوند %1:// برای همان برنامه رمزگذاری شده است، بنابراین OryxN نمی‌تواند آن را بخواند. نشانی سادهٔ اشتراک را از ارائه‌دهنده‌تان بخواهید.</translation>
     </message>
     <message>
         <source>This finalmask entry has no mask type, so it was ignored.</source>
@@ -7133,36 +7133,36 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>این نمایه مستقیماً به سرور وصل می‌شود، نه از طریق «%1». برای حفظ آن، یک نمایهٔ زنجیره بسازید که «%1» اول و این نمایه آخر باشد.</translation>
     </message>
     <message>
-        <source>Throne always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
-        <translation>Throne همیشه تونل را در https://cloudflareaccess.com باز می‌کند، بنابراین سروری که به این نشانی نیاز دارد اتصال را رد می‌کند.</translation>
+        <source>OryxN always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
+        <translation>OryxN همیشه تونل را در https://cloudflareaccess.com باز می‌کند، بنابراین سروری که به این نشانی نیاز دارد اتصال را رد می‌کند.</translation>
     </message>
     <message>
-        <source>Throne cannot build this masquerade packet, so none is sent; the server does not need it.</source>
-        <translation>Throne نمی‌تواند این بستهٔ استتار را بسازد، بنابراین هیچ بسته‌ای فرستاده نمی‌شود؛ سرور به آن نیازی ندارد.</translation>
+        <source>OryxN cannot build this masquerade packet, so none is sent; the server does not need it.</source>
+        <translation>OryxN نمی‌تواند این بستهٔ استتار را بسازد، بنابراین هیچ بسته‌ای فرستاده نمی‌شود؛ سرور به آن نیازی ندارد.</translation>
     </message>
     <message>
-        <source>Throne cannot store these settings, so they were ignored: %1.</source>
-        <translation>Throne نمی‌تواند این تنظیمات را ذخیره کند، بنابراین نادیده گرفته شدند: %1.</translation>
+        <source>OryxN cannot store these settings, so they were ignored: %1.</source>
+        <translation>OryxN نمی‌تواند این تنظیمات را ذخیره کند، بنابراین نادیده گرفته شدند: %1.</translation>
     </message>
     <message>
-        <source>Throne has no OpenSSL fingerprint, so the default one is used.</source>
-        <translation>Throne اثر انگشت OpenSSL ندارد، بنابراین از اثر انگشت پیش‌فرض استفاده می‌شود.</translation>
+        <source>OryxN has no OpenSSL fingerprint, so the default one is used.</source>
+        <translation>OryxN اثر انگشت OpenSSL ندارد، بنابراین از اثر انگشت پیش‌فرض استفاده می‌شود.</translation>
     </message>
     <message>
-        <source>Throne has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
-        <translation>Throne حالت پروکسی فقط برای TCP ندارد، بنابراین این نمایه به‌صورت یک تونل کامل MASQUE، همراه با UDP، اجرا می‌شود.</translation>
+        <source>OryxN has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
+        <translation>OryxN حالت پروکسی فقط برای TCP ندارد، بنابراین این نمایه به‌صورت یک تونل کامل MASQUE، همراه با UDP، اجرا می‌شود.</translation>
     </message>
     <message>
-        <source>Throne runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
-        <translation>Throne اجرای Shadowsocks روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ Shadowsocks با همین روش رمزگذاری و کلمه عبور باشد.</translation>
+        <source>OryxN runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
+        <translation>OryxN اجرای Shadowsocks روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ Shadowsocks با همین روش رمزگذاری و کلمه عبور باشد.</translation>
     </message>
     <message>
-        <source>Throne sends at most five special packets, as I1 to I5; the rest were ignored.</source>
-        <translation>Throne حداکثر پنج بستهٔ ویژه، یعنی I1 تا I5، می‌فرستد؛ بقیه نادیده گرفته شدند.</translation>
+        <source>OryxN sends at most five special packets, as I1 to I5; the rest were ignored.</source>
+        <translation>OryxN حداکثر پنج بستهٔ ویژه، یعنی I1 تا I5، می‌فرستد؛ بقیه نادیده گرفته شدند.</translation>
     </message>
     <message>
-        <source>Throne&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
-        <translation>TrustTunnel در Throne گزینهٔ cwnd یا bbr-profile ندارد، بنابراین از مقادیر پیش‌فرض هسته استفاده می‌شود.</translation>
+        <source>OryxN&apos;s TrustTunnel has no cwnd or bbr-profile option, so the core&apos;s defaults are used.</source>
+        <translation>TrustTunnel در OryxN گزینهٔ cwnd یا bbr-profile ندارد، بنابراین از مقادیر پیش‌فرض هسته استفاده می‌شود.</translation>
     </message>
     <message>
         <source>TrustTunnel subscription</source>
@@ -7241,8 +7241,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>sing-box نمی‌تواند این ماسک Xray را اجرا کند و سرور به آن نیاز دارد. به‌جای آن، پیکربندی Xray سرور را وارد کنید.</translation>
     </message>
     <message>
-        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. Throne runs %1 only on sing-box.</source>
-        <translation>sing-box نمی‌تواند کلید REALITY ML-DSA-65 را تأیید کند و نادیده گرفتن آن بررسی سرور را ضعیف می‌کند. Throne پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
+        <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. OryxN runs %1 only on sing-box.</source>
+        <translation>sing-box نمی‌تواند کلید REALITY ML-DSA-65 را تأیید کند و نادیده گرفتن آن بررسی سرور را ضعیف می‌کند. OryxN پروتکل %1 را فقط روی sing-box اجرا می‌کند.</translation>
     </message>
     <message>
         <source>sing-box does not read Xray&apos;s QUIC settings, so they were dropped.</source>
@@ -7309,8 +7309,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>unsafe-raw ترافیک را رمزگذاری نمی‌کند؛ هر کسی در مسیر می‌تواند آن را بخواند یا تغییر دهد.</translation>
     </message>
     <message>
-        <source>Throne runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
-        <translation>Throne اجرای %1 روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ %1 با TLS خاموش باشد.</translation>
+        <source>OryxN runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
+        <translation>OryxN اجرای %1 روی ShadowTLS را به‌صورت زنجیره انجام می‌دهد: یک نمایهٔ ShadowTLS برای این سرور اضافه کنید، سپس یک زنجیره بسازید که نخست آن نمایه و دوم یک نمایهٔ %1 با TLS خاموش باشد.</translation>
     </message>
     <message>
         <source>%1 inside %2 is not supported.</source>
@@ -7324,19 +7324,19 @@ Remove that endpoint from this routing profile as well?</source>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>Throne is running in the background</source>
-        <translation>Throne در پس‌زمینه در حال اجراست</translation>
+        <source>OryxN is running in the background</source>
+        <translation>OryxN در پس‌زمینه در حال اجراست</translation>
     </message>
     <message>
-        <source>A background Throne (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-        <translation>یک Throne پس‌زمینه (PID %1) روی این رایانه در حال اجراست (پوشه داده: %2). تا زمانی که اجرا می‌شود، حالت Tun در اینجا در دسترس نیست؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
+        <source>A background OryxN (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
+        <translation>یک OryxN پس‌زمینه (PID %1) روی این رایانه در حال اجراست (پوشه داده: %2). تا زمانی که اجرا می‌شود، حالت Tun در اینجا در دسترس نیست؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
     </message>
 </context>
 <context>
     <name>Engine::ConnectionManager</name>
     <message>
-        <source>A background Throne (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-        <translation>حالت Tun روی این رایانه در اختیار یک Throne پس‌زمینه (PID %1) است؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
+        <source>A background OryxN (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
+        <translation>حالت Tun روی این رایانه در اختیار یک OryxN پس‌زمینه (PID %1) است؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
     </message>
 </context>
 <context>
@@ -7346,8 +7346,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>کیل سوییچ نیاز دارد هسته با دسترسی مدیر اجرا شود.</translation>
     </message>
     <message>
-        <source>Throne was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-        <translation>Throne به‌روزرسانی شد: برای روشن شدن دوباره‌ی کیل سوییچ، دسترسی مدیر را دوباره به هسته بدهید.</translation>
+        <source>OryxN was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>OryxN به‌روزرسانی شد: برای روشن شدن دوباره‌ی کیل سوییچ، دسترسی مدیر را دوباره به هسته بدهید.</translation>
     </message>
 </context>
 <context>
@@ -7688,8 +7688,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>مسدود کردن</translation>
     </message>
     <message>
-        <source>Block the rest (Throne)</source>
-        <translation>مسدود کردن بقیه (Throne)</translation>
+        <source>Block the rest (OryxN)</source>
+        <translation>مسدود کردن بقیه (OryxN)</translation>
     </message>
     <message>
         <source>Built with %1</source>
@@ -7712,12 +7712,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>پیکربندی ساخته نشد: %1</translation>
     </message>
     <message>
-        <source>DNS hijack (Throne)</source>
-        <translation>ربایش DNS (Throne)</translation>
+        <source>DNS hijack (OryxN)</source>
+        <translation>ربایش DNS (OryxN)</translation>
     </message>
     <message>
-        <source>DNS inbound guard (Throne)</source>
-        <translation>محافظ ورودی DNS (Throne)</translation>
+        <source>DNS inbound guard (OryxN)</source>
+        <translation>محافظ ورودی DNS (OryxN)</translation>
     </message>
     <message>
         <source>Destination: %1</source>
@@ -7740,8 +7740,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>دامنه</translation>
     </message>
     <message>
-        <source>Domain resolve (Throne)</source>
-        <translation>حل دامنه (Throne)</translation>
+        <source>Domain resolve (OryxN)</source>
+        <translation>حل دامنه (OryxN)</translation>
     </message>
     <message>
         <source>Domain: %1</source>
@@ -7760,8 +7760,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>خطا: %1</translation>
     </message>
     <message>
-        <source>Extra Core goes direct (Throne)</source>
-        <translation>اتصال مستقیم هستهٔ اضافی (Throne)</translation>
+        <source>Extra Core goes direct (OryxN)</source>
+        <translation>اتصال مستقیم هستهٔ اضافی (OryxN)</translation>
     </message>
     <message>
         <source>Found %1, domain %2</source>
@@ -7800,8 +7800,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>کپی پل L3 از %1</translation>
     </message>
     <message>
-        <source>L3 bridge direct (Throne)</source>
-        <translation>اتصال مستقیم پل L3 (Throne)</translation>
+        <source>L3 bridge direct (OryxN)</source>
+        <translation>اتصال مستقیم پل L3 (OryxN)</translation>
     </message>
     <message>
         <source>Matched %1</source>
@@ -7892,16 +7892,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>پویش</translation>
     </message>
     <message>
-        <source>Sniff (Throne)</source>
-        <translation>پویش (Throne)</translation>
+        <source>Sniff (OryxN)</source>
+        <translation>پویش (OryxN)</translation>
     </message>
     <message>
         <source>Sniffed protocol</source>
         <translation>پروتکل پویش‌شده</translation>
     </message>
     <message>
-        <source>System DNS (Throne)</source>
-        <translation>DNS سیستم (Throne)</translation>
+        <source>System DNS (OryxN)</source>
+        <translation>DNS سیستم (OryxN)</translation>
     </message>
     <message>
         <source>Test</source>
@@ -7932,8 +7932,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>تست ناموفق بود: %1</translation>
     </message>
     <message>
-        <source>Tunnel gate (Throne)</source>
-        <translation>دروازهٔ تونل (Throne)</translation>
+        <source>Tunnel gate (OryxN)</source>
+        <translation>دروازهٔ تونل (OryxN)</translation>
     </message>
     <message>
         <source>Unknown outbound</source>
@@ -7944,8 +7944,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>آنچه قانون پویش در نخستین بسته‌های اتصال پیدا می‌کند.</translation>
     </message>
     <message>
-        <source>Xray bridge (Throne)</source>
-        <translation>پل Xray (Throne)</translation>
+        <source>Xray bridge (OryxN)</source>
+        <translation>پل Xray (OryxN)</translation>
     </message>
     <message>
         <source>a protocol</source>

@@ -2,6 +2,9 @@
 if (NOT DEFINED INPUT_VERSION)
     set(INPUT_VERSION "$ENV{INPUT_VERSION}")
 endif ()
+if (NOT INPUT_VERSION OR "${INPUT_VERSION}" STREQUAL "")
+    set(INPUT_VERSION "3.3.3")
+endif()
 set(NKR_VERSION "${INPUT_VERSION}")
 
 # Derive numeric parts for Windows PE VERSIONINFO (X.Y.Z.W) from NKR_VERSION.

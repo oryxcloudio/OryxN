@@ -8,7 +8,7 @@
 
 class QObject;
 
-// Windows: Throne runs as a standard user while ThroneCore (the core and --guard) runs elevated through a per-user scheduled
+// Windows: OryxN runs as a standard user while ThroneCore (the core and --guard) runs elevated through a per-user scheduled
 // task that a one-time UAC grant registers, the counterpart of the setuid core on Linux and macOS. Elsewhere a no-op.
 namespace Sys::CoreElevation {
     enum class Status {
@@ -38,11 +38,11 @@ namespace Sys::CoreElevation {
     // Cached after the first call; any thread.
     Status CurrentStatus();
     void Invalidate();
-    // A split-token administrator whose Throne is not elevated: the grant elevates this same account.
+    // A split-token administrator whose OryxN is not elevated: the grant elevates this same account.
     bool CanGrant();
-    // Throne.exe's directory accepts new files (an unelevated updater can replace it).
+    // OryxN.exe's directory accepts new files (an unelevated updater can replace it).
     bool InstallDirWritable();
-    // Always removes kTaskEnv, then sets it when Throne is not elevated and the grant is current.
+    // Always removes kTaskEnv, then sets it when OryxN is not elevated and the grant is current.
     void ApplyEnvironment(QProcessEnvironment &env);
     // Each privilege report of the core: whether that core was started through the grant, and whether it is privileged.
     void NoteCoreReport(bool throughGrant, bool privileged);
@@ -61,7 +61,7 @@ namespace Sys::CoreElevation {
     bool IsHelperInvocation(int argc, char *argv[]);
     int RunHelper(int argc, char *argv[]);
 
-    // A process Throne did not start itself (the elevated core), opened for SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION so
+    // A process OryxN did not start itself (the elevated core), opened for SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION so
     // its pid cannot be reused while held. nullptr on failure. Any thread.
     void *OpenWatch(qint64 pid);
     // True once the process has exited; false when it still runs after waitMs (0 polls).

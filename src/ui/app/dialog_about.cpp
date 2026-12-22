@@ -1,3 +1,4 @@
+#include "src/ui/dialog_oryxn_support.hpp"
 #include "include/ui/app/dialog_about.h"
 
 #include <QDesktopServices>
@@ -16,13 +17,13 @@
 #include "include/global/Configs.hpp"
 
 DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
-    setWindowTitle(tr("About Throne"));
+    setWindowTitle(tr("About OryxN"));
 
     auto *icon = new QLabel(this);
-    icon->setPixmap(QIcon(QStringLiteral(":/Throne/Throne.png")).pixmap(64));
+    icon->setPixmap(QIcon(QStringLiteral(":/OryxN/OryxN.png")).pixmap(64));
     icon->setAlignment(Qt::AlignTop);
 
-    auto *title = new QLabel(QStringLiteral("Throne"), this);
+    auto *title = new QLabel(QStringLiteral("OryxN"), this);
     auto titleFont = title->font();
     titleFont.setBold(true);
     if (titleFont.pointSizeF() > 0) {
@@ -38,9 +39,9 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
         label->setTextInteractionFlags(Qt::TextSelectableByMouse);
         return label;
     };
-    auto *singBoxVersion = valueLabel(QStringLiteral("…"));
-    auto *xrayVersion = valueLabel(QStringLiteral("…"));
-    auto *goVersion = valueLabel(QStringLiteral("…"));
+    auto *singBoxVersion = valueLabel(QStringLiteral("..."));
+    auto *xrayVersion = valueLabel(QStringLiteral("..."));
+    auto *goVersion = valueLabel(QStringLiteral("..."));
 
     auto *versions = new QFormLayout;
     versions->addRow(tr("Version:"), valueLabel(QStringLiteral(NKR_VERSION)));
@@ -49,7 +50,7 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     versions->addRow(QStringLiteral("Qt:"), valueLabel(QString::fromLatin1(qVersion())));
     versions->addRow(QStringLiteral("Go:"), goVersion);
 
-    auto *description = new QLabel(tr("Open-source and cross platform Desktop Proxy management utility developed as a successor to Nekoray."), this);
+    auto *description = new QLabel(tr("Open-source and cross platform Desktop Proxy management utility."), this);
     description->setWordWrap(true);
     description->setMinimumWidth(fontMetrics().averageCharWidth() * 50);
 
@@ -64,26 +65,35 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     top->addWidget(icon);
     top->addLayout(text, 1);
 
-    auto *github = new QPushButton(QStringLiteral("GitHub"), this);
-    github->setAutoDefault(false);
-    connect(github, &QPushButton::clicked, this, [] {
-        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/throneproj/Throne")));
+    auto *sourceCode = new QPushButton(tr("Source code"), this);
+    sourceCode->setAutoDefault(false);
+    connect(sourceCode, &QPushButton::clicked, this, [] {
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/oryxcloudio/OryxN")));
     });
-    auto *telegram = new QPushButton(QStringLiteral("Telegram"), this);
+
+    auto *telegram = new QPushButton(tr("Telegram"), this);
     telegram->setAutoDefault(false);
     connect(telegram, &QPushButton::clicked, this, [] {
-        QDesktopServices::openUrl(QUrl(QStringLiteral("https://t.me/ThroneProj")));
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://t.me/Oryxpln")));
     });
-    auto *support = new QPushButton(tr("Support Throne"), this);
+
+    auto *website = new QPushButton(tr("Website"), this);
+    website->setAutoDefault(false);
+    connect(website, &QPushButton::clicked, this, [] {
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://oryxcloudbot.seamlesss.ir/")));
+    });
+
+    auto *support = new QPushButton(tr("Support"), this);
     support->setAutoDefault(false);
-    connect(support, &QPushButton::clicked, this, [] {
-        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/throneproj/Throne/blob/dev/.github/donate/Donate.md")));
+    connect(support, &QPushButton::clicked, this, [this] {
+        OryxNSupportDialog(this).exec();
     });
 
     auto *buttons = new QHBoxLayout;
     buttons->addStretch();
-    buttons->addWidget(github);
+    buttons->addWidget(sourceCode);
     buttons->addWidget(telegram);
+    buttons->addWidget(website);
     buttons->addWidget(support);
     buttons->addStretch();
 
@@ -93,7 +103,6 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     layout->addLayout(buttons);
     layout->setSizeConstraint(QLayout::SetFixedSize);
 
-    // A core predating --version still prints its sing-box and Xray lines before failing for want of a GUI socket.
     auto *core = new QProcess(this);
     core->setStandardInputFile(QProcess::nullDevice());
     const auto showCoreVersions = [=, this](const QByteArray &output) {

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(Throne VERSION 0.1)
+project(OryxN VERSION 3.3.3)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
@@ -588,7 +588,7 @@ set(PROJECT_SOURCES
         src/ui/setting/dialog_compound_test.cpp
         include/ui/setting/dialog_compound_test.h
 
-        res/Throne.qrc
+        res/OryxN.qrc
         ${QV2RAY_RC}
         res/darkstyle.qrc
         res/theme/feiyangqingyun/qss.qrc
@@ -918,7 +918,7 @@ list(APPEND PROJECT_SOURCES ${ENGINE_SOURCES})
 list(APPEND PROJECT_SOURCES ${PLATFORM_HEADLESS_SOURCES})
 
 # Qt exe
-qt_add_executable(Throne
+qt_add_executable(OryxN
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
 )
@@ -929,34 +929,34 @@ if (THRONE_ENGINE_LINT)
             COMMAND ${CMAKE_COMMAND} -DROOT=${CMAKE_SOURCE_DIR} -P ${CMAKE_SOURCE_DIR}/cmake/EngineBoundary.cmake
             COMMENT "Checking the engine/UI boundary"
             VERBATIM)
-    add_dependencies(Throne engine_boundary)
+    add_dependencies(OryxN engine_boundary)
 endif ()
 
 # Target
 
-set_property(TARGET Throne PROPERTY AUTOUIC ON)
-set_property(TARGET Throne PROPERTY AUTOMOC ON)
-set_property(TARGET Throne PROPERTY AUTORCC ON)
+set_property(TARGET OryxN PROPERTY AUTOUIC ON)
+set_property(TARGET OryxN PROPERTY AUTOMOC ON)
+set_property(TARGET OryxN PROPERTY AUTORCC ON)
 
 
 # Target Source macOS
 
-set(MACOSX_ICON ${CMAKE_SOURCE_DIR}/res/Throne.icns)
+set(MACOSX_ICON ${CMAKE_SOURCE_DIR}/res/OryxN.icns)
 if (APPLE)
-    target_sources(Throne PRIVATE ${MACOSX_ICON})
+    target_sources(OryxN PRIVATE ${MACOSX_ICON})
 endif ()
 
-set_target_properties(Throne PROPERTIES
-        MACOSX_BUNDLE_ICON_FILE "Throne.icns"
+set_target_properties(OryxN PROPERTIES
+        MACOSX_BUNDLE_ICON_FILE "OryxN.icns"
         RESOURCE ${MACOSX_ICON}
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/res/MacOSXBundleInfo.plist
-        MACOSX_BUNDLE_GUI_IDENTIFIER moe.Throne.macosx
+        MACOSX_BUNDLE_GUI_IDENTIFIER moe.OryxN.macosx
         MACOSX_BUNDLE TRUE
         WIN32_EXECUTABLE TRUE
 )
 
 if (WIN32 AND MSVC)
-    set_target_properties(Throne PROPERTIES UNITY_BUILD ON)
+    set_target_properties(OryxN PROPERTIES UNITY_BUILD ON)
 endif ()
 set_property(SOURCE "3rdparty/SQLiteCpp/src/sqlite3.c" PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
 set_property(SOURCE "3rdparty/monocypher/monocypher.c" PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
@@ -965,7 +965,7 @@ set_property(SOURCE src/ui/utils/ProfilesTableMotion.cpp src/ui/utils/MotionPref
              src/api/DataStream.cpp PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
 
 # Verified to link. OMIT_VIRTUALTABLE/VIEW/ANALYZE/CTE/WINDOWFUNC/DECLTYPE all break this build.
-target_compile_definitions(Throne PRIVATE
+target_compile_definitions(OryxN PRIVATE
         SQLITE_DQS=0
         SQLITE_DEFAULT_MEMSTATUS=0
         SQLITE_DEFAULT_WAL_SYNCHRONOUS=1
@@ -999,20 +999,20 @@ set(LUPDATE_OPTIONS
 )
 # lupdate sees only the target's include paths; without the repo root it cannot resolve EngineTr.h, and files the
 # MainWindowTr::tr strings under a MainWindowTr context instead of MainWindow.
-target_include_directories(Throne PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-qt_add_lupdate(Throne TS_FILES ${TS_FILES} OPTIONS ${LUPDATE_OPTIONS})
-qt_add_lrelease(Throne TS_FILES ${TS_FILES} QM_FILES_OUTPUT_VARIABLE QM_FILES)
+target_include_directories(OryxN PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+qt_add_lupdate(OryxN TS_FILES ${TS_FILES} OPTIONS ${LUPDATE_OPTIONS})
+qt_add_lrelease(OryxN TS_FILES ${TS_FILES} QM_FILES_OUTPUT_VARIABLE QM_FILES)
 
 configure_file(res/translations/translations.qrc ${CMAKE_BINARY_DIR} COPYONLY)
-target_sources(Throne PRIVATE ${CMAKE_BINARY_DIR}/translations.qrc)
+target_sources(OryxN PRIVATE ${CMAKE_BINARY_DIR}/translations.qrc)
 
 # Target Link
 
-target_link_libraries(Throne PRIVATE
+target_link_libraries(OryxN PRIVATE
         Qt6::Widgets Qt6::Network ${QT_DBUS_LIBRARY}
         Threads::Threads
         ${NKR_EXTERNAL_TARGETS}
         ${PLATFORM_LIBRARIES}
 )
 
-qt_finalize_executable(Throne)
+qt_finalize_executable(OryxN)

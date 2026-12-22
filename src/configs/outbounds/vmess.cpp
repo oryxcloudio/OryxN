@@ -20,7 +20,7 @@ namespace Configs {
             return QStringLiteral("auto");
         }
 
-        // Throne's own links write none for the empty encoding.
+        // OryxN's own links write none for the empty encoding.
         QString vmessImportPacketEncoding(const QString &raw)
         {
             const QString value = raw.trimmed();
@@ -39,12 +39,12 @@ namespace Configs {
         // sing-box's http transport sends h2 over TLS, which a raw-header server does not answer.
         void reportRawHttpOverTls()
         {
-            ParseDiag::Error("", QCoreApplication::translate("Validation", "sing-box cannot send the raw TCP HTTP header over TLS, and Throne runs %1 only on sing-box.").arg("VMess"));
+            ParseDiag::Error("", QCoreApplication::translate("Validation", "sing-box cannot send the raw TCP HTTP header over TLS, and OryxN runs %1 only on sing-box.").arg("VMess"));
         }
 
         void reportRealityPqv()
         {
-            ParseDiag::Error("pqv", QCoreApplication::translate("Validation", "sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. Throne runs %1 only on sing-box.").arg("VMess"));
+            ParseDiag::Error("pqv", QCoreApplication::translate("Validation", "sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. OryxN runs %1 only on sing-box.").arg("VMess"));
         }
 
         // Generators write some V2RayN values as numbers, lists or (fm) objects.

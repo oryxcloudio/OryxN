@@ -1,21 +1,21 @@
 <div align="center">
 
-<img src="res/public/Throne.png" width="128" alt="Throne logo">
+<img src="res/public/OryxN.png" width="128" alt="OryxN logo">
 
-# Throne
+# OryxN
 
 **Cross-platform Qt desktop proxy client, powered by [sing-box](https://github.com/SagerNet/sing-box)**
 
-[![Release](https://img.shields.io/github/v/release/throneproj/Throne?style=flat-square&label=release&color=2F80ED)](https://github.com/throneproj/Throne/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/throneproj/Throne/total?style=flat-square&logo=github&label=downloads)](https://github.com/throneproj/Throne/releases)
-[![Stars](https://img.shields.io/github/stars/throneproj/Throne?style=flat-square&logo=github&label=stars)](https://github.com/throneproj/Throne/stargazers)
-[![License](https://img.shields.io/github/license/throneproj/Throne?style=flat-square&color=6E7781)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-@ThroneProj-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/ThroneProj)
-[![Sponsor](https://img.shields.io/badge/Sponsor-Throne-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](#supporting-throne)
+[![Release](https://img.shields.io/github/v/release/throneproj/OryxN?style=flat-square&label=release&color=2F80ED)](https://github.com/oryxcloudio/OryxN/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/throneproj/OryxN/total?style=flat-square&logo=github&label=downloads)](https://github.com/oryxcloudio/OryxN/releases)
+[![Stars](https://img.shields.io/github/stars/throneproj/OryxN?style=flat-square&logo=github&label=stars)](https://github.com/oryxcloudio/OryxN/stargazers)
+[![License](https://img.shields.io/github/license/throneproj/OryxN?style=flat-square&color=6E7781)](LICENSE)
+[![Telegram](https://img.shields.io/badge/Telegram-@ThroneProj-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Oryxpln)
+[![Sponsor](https://img.shields.io/badge/Sponsor-OryxN-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](#supporting-throne)
 
 </div>
 
-Throne manages proxy profiles and subscriptions, routes traffic with rule-based routing profiles, and works either as a system proxy or in Tun mode. It also runs headless, as a service or in a container, controlled with [thronectl](https://github.com/throneproj/Throne-api): see [Headless Throne](https://throneproj.github.io/headless/).
+OryxN manages proxy profiles and subscriptions, routes traffic with rule-based routing profiles, and works either as a system proxy or in Tun mode. It also runs headless, as a service or in a container, controlled with [thronectl](https://github.com/throneproj/OryxN-api): see [Headless OryxN](https://oryxcloudbot.seamlesss.ir/).
 
 <p align="center">
   <img width="1002" height="788" alt="image" src="https://github.com/user-attachments/assets/60205ed1-94d4-421d-a4f7-c1abe4b03d91" />
@@ -23,10 +23,10 @@ Throne manages proxy profiles and subscriptions, routes traffic with rule-based 
 
 ## Installation
 
-Portable ZIPs and installers for every platform are on [GitHub Releases](https://github.com/throneproj/Throne/releases). The [installation guide](https://throneproj.github.io/get_started/installation/) covers the rest, including the Linux install script, the APT and RPM repositories, the AUR, the other package managers and building from source.
+Portable ZIPs and installers for every platform are on [GitHub Releases](https://github.com/oryxcloudio/OryxN/releases). The [installation guide](https://oryxcloudbot.seamlesss.ir/) covers the rest, including the Linux install script, the APT and RPM repositories, the AUR, the other package managers and building from source.
 
 ### macOS
-Apple platforms have a very strict security policy and since Throne does not have a signed certificate, you will have to remove the quarantine using `xattr -d com.apple.quarantine /path/to/throne.app`. Move `Throne.app` to `/Applications` before the first launch — the built-in privilege escalation opens `Terminal` to make the core setuid-root, and that step can fail while the app is still inside `~/Downloads`.
+Apple platforms have a very strict security policy and since OryxN does not have a signed certificate, you will have to remove the quarantine using `xattr -d com.apple.quarantine /path/to/throne.app`. Move `OryxN.app` to `/Applications` before the first launch — the built-in privilege escalation opens `Terminal` to make the core setuid-root, and that step can fail while the app is still inside `~/Downloads`.
 
 The Homebrew cask (macOS 11 or newer, Apple Silicon and Intel) does both for you; update with `brew upgrade --cask throne`.
 ```bash
@@ -70,11 +70,11 @@ brew install --cask throneproj/tap/throne
 
 Various formats are supported, including share links, various JSON representation of sing-box configs, and v2rayN link format as well as limited support for Shadowsocks and Clash formats.
 
-Deep links are also supported, read the [documentation](https://throneproj.github.io/advanced/deeplinks/) for more information.
+Deep links are also supported, read the [documentation](https://oryxcloudbot.seamlesss.ir/) for more information.
 
-## Supporting Throne
+## Supporting OryxN
 
-If Throne is useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/Mahdi-zarei) or with a crypto donation to one of these addresses:
+If OryxN is useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/Mahdi-zarei) or with a crypto donation to one of these addresses:
 
 | Coin | Network | Address |
 |:--|:--|:--|

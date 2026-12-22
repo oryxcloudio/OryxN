@@ -78,7 +78,7 @@ namespace Engine {
         // the start error, or the connect timeout; one line, at most 300 chars; empty when unknown or after a restart request.
         QString lastCoreError() const;
 
-        // Any thread. The elevated core behind the stub once its probe reported it (Windows), else the process Throne started.
+        // Any thread. The elevated core behind the stub once its probe reported it (Windows), else the process OryxN started.
         qint64 corePid() const;
         // Main thread. Every respawn, counted where they all funnel (postProcessRestart).
         int restartCount() const;

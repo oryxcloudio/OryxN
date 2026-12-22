@@ -213,7 +213,7 @@ namespace Engine {
             return engineHostInstance;
         }
         Sys::KillSwitch::instance();
-        Throne::PeriodicRunner::instance();
+        OryxN::PeriodicRunner::instance();
         Subscription::updater();
         EngineEvents::instance();
         AssetUpdates::SetUnattendedFetch(options.geoAutoDownload);
@@ -290,9 +290,9 @@ namespace Engine {
         const QPointer<RemoteApi::Router> apiRouter = m_router;
         const QPointer<EngineHost> self = this;
         RemoteApi::Server::instance()->setDispatcher([apiRouter, self](const RemoteApi::Request &request, const RemoteApi::Responder &respond) {
-            if (!apiRouter || !self) respond(RemoteApi::Response::Error(503, "exiting", "Throne is shutting down"));
+            if (!apiRouter || !self) respond(RemoteApi::Response::Error(503, "exiting", "OryxN is shutting down"));
             // A start dispatched before the core supervisor started would strand the core.
-            else if (!self->m_apiReady) respond(RemoteApi::Response::Error(503, "starting", "Throne is starting"));
+            else if (!self->m_apiReady) respond(RemoteApi::Response::Error(503, "starting", "OryxN is starting"));
             else apiRouter->dispatch(request, respond);
         });
     }
@@ -377,7 +377,7 @@ namespace Engine {
             m_connection->setSystemProxy(true, change);
         }
         if (has(Schema::AutoRun)) AutoRun_FixTaskIfNeeded();
-        if (has(Schema::Periodic)) Throne::PeriodicRunner::instance()->CheckNow();
+        if (has(Schema::Periodic)) OryxN::PeriodicRunner::instance()->CheckNow();
         if (has(Schema::KillSwitch)) Sys::KillSwitch::instance()->apply();
         if (has(Schema::RemoteApi)) RemoteApi::Server::instance()->apply(RemoteApi::EffectiveConfig().config);
         const bool tunRestart = has(Schema::RestartTun) && settings->spmode_vpn;
@@ -579,7 +579,7 @@ namespace Engine {
     }
 
     void EngineHost::registerPeriodicJobs() {
-        auto* runner = Throne::PeriodicRunner::instance();
+        auto* runner = OryxN::PeriodicRunner::instance();
         // Interval is sign-encoded in settings (negative = disabled); < 30 min counts as off.
         const auto minutesOf = [](int v) { return v >= 30 ? v : 0; };
         // Every poll while any group has a schedule: each keeps its own, persisted as its sub_last_update.

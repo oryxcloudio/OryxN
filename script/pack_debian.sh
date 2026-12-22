@@ -35,7 +35,7 @@ deb_package() {
 
 DEPENDS="desktop-file-utils, ca-certificates"
 declare -A listed=()
-for lib in $( (find "linux-$ARCH" -type f ! -name Throne.debug ! -name libqgtk3.so -exec readelf -d -W {} + 2>/dev/null || true) \
+for lib in $( (find "linux-$ARCH" -type f ! -name OryxN.debug ! -name libqgtk3.so -exec readelf -d -W {} + 2>/dev/null || true) \
     | sed -n 's/.*(NEEDED).*\[\(.*\)\]$/\1/p' | sort -u); do
     [ ! -e "linux-$ARCH/usr/lib/$lib" ] || continue
     pkg=$(deb_package "$lib") || { echo "No Debian package known for $lib: add it to deb_package in $0" >&2; exit 1; }
@@ -44,7 +44,7 @@ done
 
 # No dpkg-shlibdeps here, so the glibc floor comes from the highest GLIBC_ symbol version any packed ELF file needs
 # (readelf skips the rest): apt then refuses a system whose loader would reject them.
-GLIBC_NEED=$( (find "linux-$ARCH" -type f ! -name Throne.debug -exec readelf -V -W {} + 2>/dev/null || true) \
+GLIBC_NEED=$( (find "linux-$ARCH" -type f ! -name OryxN.debug -exec readelf -V -W {} + 2>/dev/null || true) \
     | { grep -o 'GLIBC_[0-9][0-9.]*' || true; } | sed 's/^GLIBC_//' | sort -Vu | tail -n1)
 if [ -n "$GLIBC_NEED" ]; then
     DEPENDS="libc6 (>= $GLIBC_NEED), $DEPENDS"
@@ -57,9 +57,9 @@ chmod 0755 "$PKG"
 
 [ -x "linux-$ARCH/thronectl" ] || { echo "linux-$ARCH has no thronectl" >&2; exit 1; }
 mkdir -p "$PKG/DEBIAN" "$PKG/opt" "$PKG/usr/bin" "$PKG/usr/lib/systemd/system" "$PKG/etc/throne"
-cp -r "linux-$ARCH" "$PKG/opt/Throne"
-rm -f "$PKG/opt/Throne/Throne.debug"
-ln -s /opt/Throne/thronectl "$PKG/usr/bin/thronectl"
+cp -r "linux-$ARCH" "$PKG/opt/OryxN"
+rm -f "$PKG/opt/OryxN/OryxN.debug"
+ln -s /opt/OryxN/thronectl "$PKG/usr/bin/thronectl"
 
 # headless service and web UI: shipped disabled, never enabled or started by the package
 install -m 0644 "$DIST/throne.service" "$PKG/usr/lib/systemd/system/throne.service"
@@ -70,10 +70,10 @@ printf '%s\n' /etc/throne/throne.env /etc/throne/web.env >"$PKG/DEBIAN/conffiles
 
 # basic
 cat >"$PKG/DEBIAN/control" <<-EOF
-Package: throne
+Package: oryxn
 Version: $VERSION
 Architecture: $ARCH
-Maintainer: Mahdi <Mahdi.zrei@gmail.com>
+Maintainer: OryxN <https://oryxcloudbot.seamlesss.ir/>
 Depends: $DEPENDS
 Description: Qt based cross-platform GUI proxy configuration manager (backend: sing-box)
 EOF
@@ -82,16 +82,16 @@ EOF
 cat >"$PKG/DEBIAN/postinst" <<-'EOF'
 #!/bin/sh
 mkdir -p /usr/share/applications
-cat >/usr/share/applications/Throne.desktop<<-END
+cat >/usr/share/applications/OryxN.desktop<<-END
 [Desktop Entry]
-Name=Throne
+Name=OryxN
 Comment=Qt based cross-platform GUI proxy configuration manager (backend: sing-box)
-Exec=sh -c "PATH=/opt/Throne:$PATH exec /opt/Throne/Throne -appdata"
-Icon=/opt/Throne/Throne.png
+Exec=sh -c "PATH=/opt/OryxN:$PATH exec /opt/OryxN/OryxN -appdata"
+Icon=/opt/OryxN/OryxN.png
 Terminal=false
 Type=Application
 Categories=Network;Application;
-StartupWMClass=Throne
+StartupWMClass=OryxN
 END
 
 update-desktop-database >/dev/null 2>&1 || true
@@ -125,7 +125,7 @@ cat >"$PKG/DEBIAN/postrm" <<-'EOF'
 #!/bin/sh
 # postinst writes the launcher outside the package's file list, so it goes with the package.
 if [ "$1" = remove ] || [ "$1" = purge ]; then
-    rm -f /usr/share/applications/Throne.desktop
+    rm -f /usr/share/applications/OryxN.desktop
     command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database >/dev/null 2>&1 || true
 fi
 if [ -d /run/systemd/system ]; then
@@ -139,4 +139,4 @@ chmod 0755 "$PKG/DEBIAN/postinst" "$PKG/DEBIAN/prerm" "$PKG/DEBIAN/postrm"
 # desktop && PATH
 
 # xz, not Ubuntu's zstd default: dpkg before Debian 12 (Debian 10/11, Raspberry Pi OS bullseye) cannot unpack zstd.
-dpkg-deb -Zxz --root-owner-group --build "$PKG" "Throne-$VERSION-debian-$ARCH.deb"
+dpkg-deb -Zxz --root-owner-group --build "$PKG" "OryxN-debian-$ARCH.deb"

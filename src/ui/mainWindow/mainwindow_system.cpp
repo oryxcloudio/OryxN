@@ -188,19 +188,19 @@ void MainWindow::on_menu_exit_triggered() {
         if (!launched) {
             exitController()->setExitInProgress(false);
             exit_reason = ExitReason::None;
-            MW_show_log(tr("Restart as administrator was cancelled, Throne keeps running"));
+            MW_show_log(tr("Restart as administrator was cancelled, OryxN keeps running"));
             return;
         }
         relaunched = true;
     }
     if (reason == ExitReason::RunUpdater && !Windows_IsInAdmin() && !Sys::CoreElevation::InstallDirWritable()) {
-        // This Throne cannot replace its own files: the elevated helper starts the updater once this process has exited.
-        const int code = Sys::CoreElevation::RunUpdater(Configs::GetBasePath() + "/Throne.zip", QCoreApplication::applicationPid());
+        // This OryxN cannot replace its own files: the elevated helper starts the updater once this process has exited.
+        const int code = Sys::CoreElevation::RunUpdater(Configs::GetBasePath() + "/OryxN.zip", QCoreApplication::applicationPid());
         if (code != Sys::CoreElevation::HelperOk) {
             exitController()->setExitInProgress(false);
             exit_reason = ExitReason::None;
             if (code == -1) {
-                MW_show_log(tr("The update was cancelled, Throne keeps running"));
+                MW_show_log(tr("The update was cancelled, OryxN keeps running"));
             } else {
                 MessageBoxWarning(QObject::tr("Update"), Sys::CoreElevation::ResultText(code));
             }
@@ -270,7 +270,7 @@ void MainWindow::show_startstop_menu() {
 
 void MainWindow::confirm_disable_kill_switch() {
     auto *box = new QMessageBox(QMessageBox::Warning, tr("Disable kill switch"),
-                                tr("Turn off the kill switch? Traffic that does not go through Throne will no longer be blocked."),
+                                tr("Turn off the kill switch? Traffic that does not go through OryxN will no longer be blocked."),
                                 QMessageBox::NoButton, this);
     box->setAttribute(Qt::WA_DeleteOnClose);
     auto *disable = box->addButton(tr("Disable kill switch"), QMessageBox::DestructiveRole);
@@ -446,7 +446,7 @@ void MainWindow::CheckUpdate() {
     // Releases carry no checksum or signature, so TLS is all that vouches for the download URL and the archive.
     HttpGetOptions options;
     options.strictTls = true;
-    auto resp = NetworkRequestHelper::HttpGet("https://api.github.com/repos/throneproj/Throne/releases", options);
+    auto resp = NetworkRequestHelper::HttpGet("https://api.github.com/repos/oryxcloudio/OryxN/releases", options);
     if (!resp.error.isEmpty()) {
         runOnUiThread([=,this] {
             MessageBoxWarning(QObject::tr("Update"), QObject::tr("Requesting update error: %1").arg(resp.error + "\n" + resp.data));
@@ -481,7 +481,7 @@ void MainWindow::CheckUpdate() {
 
     options.headers = {{"Accept", "application/vnd.github.raw+json"}};
     const auto changelog = NetworkRequestHelper::HttpGet(
-        QStringLiteral("https://api.github.com/repos/throneproj/Throne/contents/CHANGELOG.md?ref=") +
+        QStringLiteral("https://api.github.com/repos/oryxcloudio/OryxN/contents/CHANGELOG.md?ref=") +
             QString::fromLatin1(QUrl::toPercentEncoding(release_tag)), options);
     const auto notes = changelog.error.isEmpty() ? releaseNotes(QString::fromUtf8(changelog.data), release_tag) : QString();
 
@@ -490,12 +490,12 @@ void MainWindow::CheckUpdate() {
         const bool headlessSameInstall = headless && Sys::HostPresence::SameInstall(*headless, QCoreApplication::applicationDirPath());
         bool allow_updater = !Configs::dataManager->settingsRepo->flag_use_appdata;
 #ifdef Q_OS_WIN
-        // The elevated helper installs into a folder this Throne cannot write.
+        // The elevated helper installs into a folder this OryxN cannot write.
         if (!Sys::CoreElevation::InstallDirWritable() && Sys::CoreElevation::CanGrant()) allow_updater = true;
 #endif
         allow_updater = allow_updater && !headlessSameInstall;
         const auto notice = headlessSameInstall
-            ? tr("Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.").arg(headless->pid)
+            ? tr("Update is unavailable while a background OryxN (PID %1) runs from this installation; stop it first.").arg(headless->pid)
             : QString();
         auto *dialog = new DialogUpdate(release_tag, pre_release, notes, QUrl(release_url), allow_updater, notice, this);
         dialog->setAttribute(Qt::WA_DeleteOnClose);
@@ -509,7 +509,7 @@ void MainWindow::CheckUpdate() {
                 }
                 QString errors;
                 if (!release_download_url.isEmpty()) {
-                    auto res = NetworkRequestHelper::DownloadAsset(release_download_url, "Throne.zip", false, true);
+                    auto res = NetworkRequestHelper::DownloadAsset(release_download_url, "OryxN.zip", false, true);
                     if (!res.isEmpty()) {
                         errors += res;
                     }

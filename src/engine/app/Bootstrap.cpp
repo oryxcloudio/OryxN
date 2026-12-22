@@ -128,7 +128,7 @@ namespace Engine::Bootstrap {
             struct stat st{};
             if (::lstat(QFile::encodeName(path).constData(), &st) != 0) return false;
             if (S_ISSOCK(st.st_mode) && st.st_uid == ::geteuid()) return true;
-            LOG_WARN(QString("%1 is not a socket of this user, so it is not taken for an older Throne").arg(path));
+            LOG_WARN(QString("%1 is not a socket of this user, so it is not taken for an older OryxN").arg(path));
             return false;
 #else
             Q_UNUSED(serverName)
@@ -202,7 +202,7 @@ namespace Engine::Bootstrap {
     }
 
     void SetSoftwareNames() {
-        software_name = "Throne";
+        software_name = "OryxN";
         software_core_name = "sing-box";
     }
 
@@ -219,7 +219,7 @@ namespace Engine::Bootstrap {
 #ifdef NKR_CPP_USE_APPDATA
         res.useAppdata = true;
 #endif
-        QCoreApplication::setApplicationName("Throne");
+        QCoreApplication::setApplicationName("OryxN");
         if (res.useAppdata) {
             if (!res.appdataDir.isEmpty()) {
                 res.wd.setPath(relativeBase.absoluteFilePath(res.appdataDir));
@@ -341,7 +341,7 @@ namespace Engine::Bootstrap {
             }
             QThread::msleep(100);
         }
-        // A Throne older than the lock only answers on its socket; a restarted one would only find its exiting parent there.
+        // A OryxN older than the lock only answers on its socket; a restarted one would only find its exiting parent there.
         if (relaunchParent.gone() && (handOff || bootstrapLegacySocketIsOurs(serverName)) && InstanceServer::HandOff(serverName, payload)) {
             return {ClaimOutcome::HandedOff};
         }
