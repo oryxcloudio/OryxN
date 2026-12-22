@@ -62,15 +62,16 @@ jobs:
     permissions:
       contents: read
     strategy:
+      max-parallel: 2
       matrix:
         include:
           - cross_os: windows
             cross_arch: amd64
-            runner: macos-latest
+            runner: macos-15
             go_fork: true
           - cross_os: windows
             cross_arch: 386
-            runner: macos-latest
+            runner: macos-15
             go_fork: true
           - cross_os: windows
             cross_arch: arm64
@@ -83,11 +84,11 @@ jobs:
             runner: ubuntu-22.04
           - cross_os: darwin
             cross_arch: amd64
-            runner: macos-latest
+            runner: macos-15
             go_fork: true
           - cross_os: darwin
             cross_arch: arm64
-            runner: macos-latest
+            runner: macos-15
             go_fork: true
       fail-fast: false
     runs-on: ${{ matrix.runner }}
