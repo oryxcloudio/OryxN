@@ -15,7 +15,7 @@
 #endif
 
 [Setup]
-AppId={{29950A94-3C8D-4043-9E00-36AB69F78042}
+AppId={{8F4E2B19-7C3A-4D5E-9A12-333033303333}
 AppName=OryxN
 AppVersion={#AppVersion}
 AppVerName=OryxN {#AppVersion}
