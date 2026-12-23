@@ -1,92 +1,98 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="438" viewBox="0 0 1100 438" fill="none">
   <defs>
     <linearGradient id="fCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#111A30"/>
-      <stop offset="100%" stop-color="#070C18"/>
+      <stop offset="0%" stop-color="#111216"/>
+      <stop offset="100%" stop-color="#07080A"/>
     </linearGradient>
     <filter id="cardDrop" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#000000" flood-opacity="0.55"/>
+      <feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#000000" flood-opacity="0.72"/>
     </filter>
   </defs>
   <style>
-    .f-card { animation: fFloat 5.4s ease-in-out infinite; }
-    @keyframes fFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
-    .f-trace { stroke-dasharray: 115 905; animation: fRun 6.0s linear infinite; opacity: 0.9; }
-    @keyframes fRun { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1020; } }
+    .f-card { animation: fCalm 10.5s ease-in-out infinite; }
+    @keyframes fCalm { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4.5px); } }
+    .f-trace { stroke-dasharray: 85 935; animation: fGlint 14s linear infinite; }
+    @keyframes fGlint { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1020; } }
   </style>
   
     <g class="f-card" style="animation-delay:0.0s" filter="url(#cardDrop)">
-      <rect x="24" y="29" width="336" height="174" rx="20" fill="#020617"/>
-      <rect x="24" y="22" width="336" height="174" rx="20" fill="url(#fCardBg)" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1.4"/>
-      <rect class="f-trace" x="24" y="22" width="336" height="174" rx="20" fill="none" stroke="#38BDF8" stroke-width="2.2" style="animation-delay:0.0s"/>
-      <circle cx="70" cy="74" r="26" fill="#38BDF8" fill-opacity="0.12"/>
-      <rect x="55" y="59" width="30" height="30" rx="7" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.8"/>
-          <circle cx="70" cy="74" r="6" fill="#38BDF8"><animate attributeName="r" values="4.5;7.5;4.5" dur="2.4s" repeatCount="indefinite"/></circle>
-      <text x="112" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8FAFC">Dual-Engine Core</text>
-      <rect x="112" y="81" width="46" height="3" rx="1.5" fill="#38BDF8" opacity="0.85"/>
-      <text x="48" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Runs sing-box & Xray-core seamlessly</text>
-      <text x="48" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94A3B8">with smart protocol switching.</text>
-    </g>
-    <g class="f-card" style="animation-delay:-1.1s" filter="url(#cardDrop)">
-      <rect x="380" y="29" width="336" height="174" rx="20" fill="#020617"/>
-      <rect x="380" y="22" width="336" height="174" rx="20" fill="url(#fCardBg)" stroke="#C084FC" stroke-opacity="0.38" stroke-width="1.4"/>
-      <rect class="f-trace" x="380" y="22" width="336" height="174" rx="20" fill="none" stroke="#C084FC" stroke-width="2.2" style="animation-delay:-1.5s"/>
-      <circle cx="426" cy="74" r="26" fill="#C084FC" fill-opacity="0.12"/>
-      <path d="M 426 57 L 440 63 V 75 C 440 84 433 89 426 92 C 419 89 412 84 412 75 V 63 Z" fill="#C084FC" fill-opacity="0.20" stroke="#C084FC" stroke-width="1.8"/>
-          <path d="M 420 74 L 425 79 L 433 69" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="468" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8FAFC">TUN & Kill Switch</text>
-      <rect x="468" y="81" width="46" height="3" rx="1.5" fill="#C084FC" opacity="0.85"/>
-      <text x="404" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Full-device encrypted tunnel +</text>
-      <text x="404" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94A3B8">System Proxy with leak protection.</text>
+      <rect x="24" y="29" width="336" height="174" rx="18" fill="#000000"/>
+      <rect x="24" y="22" width="336" height="174" rx="18" fill="url(#fCardBg)" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="1.2"/>
+      <line x1="50" y1="23" x2="334" y2="23" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <rect class="f-trace" x="24" y="22" width="336" height="174" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.6" style="animation-delay:0.0s"/>
+      <circle cx="70" cy="74" r="25" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+      <rect x="56" y="60" width="28" height="28" rx="7" fill="#FFFFFF" fill-opacity="0.06" stroke="#E4E4E7" stroke-width="1.5"/>
+          <circle cx="70" cy="74" r="5.2" fill="#FFFFFF"><animate attributeName="r" values="4.2;6.4;4.2" dur="5.2s" repeatCount="indefinite"/></circle>
+      <text x="110" y="70" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#F4F4F5">Dual-Engine Core</text>
+      <rect x="110" y="81" width="38" height="2.2" rx="1.1" fill="#D4D4D8" opacity="0.55"/>
+      <text x="48" y="134" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#D4D4D8">Runs sing-box &amp; Xray-core seamlessly</text>
+      <text x="48" y="156" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#8A8A93">with automatic protocol routing.</text>
     </g>
     <g class="f-card" style="animation-delay:-2.2s" filter="url(#cardDrop)">
-      <rect x="736" y="29" width="336" height="174" rx="20" fill="#020617"/>
-      <rect x="736" y="22" width="336" height="174" rx="20" fill="url(#fCardBg)" stroke="#34D399" stroke-opacity="0.38" stroke-width="1.4"/>
-      <rect class="f-trace" x="736" y="22" width="336" height="174" rx="20" fill="none" stroke="#34D399" stroke-width="2.2" style="animation-delay:-3.1s"/>
-      <circle cx="782" cy="74" r="26" fill="#34D399" fill-opacity="0.12"/>
-      <polyline points="766,84 774,76 781,80 789,64 798,72" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="789" cy="64" r="3.5" fill="#34D399"><animate attributeName="r" values="2.5;5;2.5" dur="1.8s" repeatCount="indefinite"/></circle>
-      <text x="824" y="70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8FAFC">Live Traffic & Stats</text>
-      <rect x="824" y="81" width="46" height="3" rx="1.5" fill="#34D399" opacity="0.85"/>
-      <text x="760" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Real-time traffic graph, connection</text>
-      <text x="760" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94A3B8">inspector, latency & speed tests.</text>
+      <rect x="380" y="29" width="336" height="174" rx="18" fill="#000000"/>
+      <rect x="380" y="22" width="336" height="174" rx="18" fill="url(#fCardBg)" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="1.2"/>
+      <line x1="406" y1="23" x2="690" y2="23" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <rect class="f-trace" x="380" y="22" width="336" height="174" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.6" style="animation-delay:-3.5s"/>
+      <circle cx="426" cy="74" r="25" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+      <path d="M 426 58 L 439 64 V 75 C 439 84 432.5 88.5 426 91 C 419.5 88.5 413 84 413 75 V 64 Z" fill="#FFFFFF" fill-opacity="0.07" stroke="#E4E4E7" stroke-width="1.5"/>
+          <path d="M 420.5 74 L 425 78.5 L 432.5 69.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="466" y="70" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#F4F4F5">TUN &amp; Kill Switch</text>
+      <rect x="466" y="81" width="38" height="2.2" rx="1.1" fill="#D4D4D8" opacity="0.55"/>
+      <text x="404" y="134" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#D4D4D8">Full-device encrypted tunnel +</text>
+      <text x="404" y="156" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#8A8A93">System Proxy with leak protection.</text>
     </g>
-    <g class="f-card" style="animation-delay:-0.6s" filter="url(#cardDrop)">
-      <rect x="24" y="233" width="336" height="174" rx="20" fill="#020617"/>
-      <rect x="24" y="226" width="336" height="174" rx="20" fill="url(#fCardBg)" stroke="#60A5FA" stroke-opacity="0.38" stroke-width="1.4"/>
-      <rect class="f-trace" x="24" y="226" width="336" height="174" rx="20" fill="none" stroke="#60A5FA" stroke-width="2.2" style="animation-delay:-0.8s"/>
-      <circle cx="70" cy="278" r="26" fill="#60A5FA" fill-opacity="0.12"/>
-      <circle cx="70" cy="278" r="13" fill="none" stroke="#60A5FA" stroke-width="2.2" stroke-dasharray="28 14">
-            <animateTransform attributeName="transform" type="rotate" from="0 70 278" to="360 70 278" dur="5s" repeatCount="indefinite"/>
-          </circle><circle cx="70" cy="278" r="4.5" fill="#60A5FA"/>
-      <text x="112" y="274" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8FAFC">Smart Subscriptions</text>
-      <rect x="112" y="285" width="46" height="3" rx="1.5" fill="#60A5FA" opacity="0.85"/>
-      <text x="48" y="338" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Auto-syncing groups with quota bar,</text>
-      <text x="48" y="360" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94A3B8">expiry timer & portal links.</text>
+    <g class="f-card" style="animation-delay:-4.4s" filter="url(#cardDrop)">
+      <rect x="736" y="29" width="336" height="174" rx="18" fill="#000000"/>
+      <rect x="736" y="22" width="336" height="174" rx="18" fill="url(#fCardBg)" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="1.2"/>
+      <line x1="762" y1="23" x2="1046" y2="23" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <rect class="f-trace" x="736" y="22" width="336" height="174" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.6" style="animation-delay:-7.0s"/>
+      <circle cx="782" cy="74" r="25" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+      <polyline points="767,83 775,76 781,80 788,65 797,72" fill="none" stroke="#E4E4E7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="788" cy="65" r="3.2" fill="#FFFFFF"><animate attributeName="opacity" values="0.45;1;0.45" dur="4.2s" repeatCount="indefinite"/></circle>
+      <text x="822" y="70" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#F4F4F5">Live Traffic &amp; Stats</text>
+      <rect x="822" y="81" width="38" height="2.2" rx="1.1" fill="#D4D4D8" opacity="0.55"/>
+      <text x="760" y="134" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#D4D4D8">Real-time traffic graph, connection</text>
+      <text x="760" y="156" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#8A8A93">inspector, latency &amp; speed tests.</text>
     </g>
-    <g class="f-card" style="animation-delay:-1.7s" filter="url(#cardDrop)">
-      <rect x="380" y="233" width="336" height="174" rx="20" fill="#020617"/>
-      <rect x="380" y="226" width="336" height="174" rx="20" fill="url(#fCardBg)" stroke="#F472B6" stroke-opacity="0.38" stroke-width="1.4"/>
-      <rect class="f-trace" x="380" y="226" width="336" height="174" rx="20" fill="none" stroke="#F472B6" stroke-width="2.2" style="animation-delay:-2.4s"/>
-      <circle cx="426" cy="278" r="26" fill="#F472B6" fill-opacity="0.12"/>
-      <circle cx="414" cy="287" r="4" fill="#F472B6"/><circle cx="438" cy="269" r="4" fill="#F472B6"/>
-          <path d="M 418 287 C 426 287, 426 269, 434 269" fill="none" stroke="#F472B6" stroke-width="2.2" stroke-dasharray="4 3">
-            <animate attributeName="stroke-dashoffset" values="0;-14" dur="1.2s" repeatCount="indefinite"/></path>
-      <text x="468" y="274" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8FAFC">Advanced Routing</text>
-      <rect x="468" y="285" width="46" height="3" rx="1.5" fill="#F472B6" opacity="0.85"/>
-      <text x="404" y="338" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Custom rule-sets, GeoIP/GeoSite</text>
-      <text x="404" y="360" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94A3B8">presets, AdBlock & per-app rules.</text>
+    <g class="f-card" style="animation-delay:-1.4s" filter="url(#cardDrop)">
+      <rect x="24" y="233" width="336" height="174" rx="18" fill="#000000"/>
+      <rect x="24" y="226" width="336" height="174" rx="18" fill="url(#fCardBg)" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="1.2"/>
+      <line x1="50" y1="227" x2="334" y2="227" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <rect class="f-trace" x="24" y="226" width="336" height="174" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.6" style="animation-delay:-2.2s"/>
+      <circle cx="70" cy="278" r="25" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+      <circle cx="70" cy="278" r="12.5" fill="none" stroke="#E4E4E7" stroke-width="1.8" stroke-dasharray="26 14">
+            <animateTransform attributeName="transform" type="rotate" from="0 70 278" to="360 70 278" dur="14s" repeatCount="indefinite"/>
+          </circle><circle cx="70" cy="278" r="3.8" fill="#FFFFFF"/>
+      <text x="110" y="274" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#F4F4F5">Smart Subscriptions</text>
+      <rect x="110" y="285" width="38" height="2.2" rx="1.1" fill="#D4D4D8" opacity="0.55"/>
+      <text x="48" y="338" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#D4D4D8">Auto-syncing groups with quota bar,</text>
+      <text x="48" y="360" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#8A8A93">expiry timer &amp; portal links.</text>
     </g>
-    <g class="f-card" style="animation-delay:-2.8s" filter="url(#cardDrop)">
-      <rect x="736" y="233" width="336" height="174" rx="20" fill="#020617"/>
-      <rect x="736" y="226" width="336" height="174" rx="20" fill="url(#fCardBg)" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1.4"/>
-      <rect class="f-trace" x="736" y="226" width="336" height="174" rx="20" fill="none" stroke="#FBBF24" stroke-width="2.2" style="animation-delay:-3.9s"/>
-      <circle cx="782" cy="278" r="26" fill="#FBBF24" fill-opacity="0.12"/>
-      <polygon points="784,262 771,280 781,280 779,294 793,276 783,276" fill="#FBBF24" fill-opacity="0.30" stroke="#FBBF24" stroke-width="1.8" stroke-linejoin="round">
-        <animate attributeName="fill-opacity" values="0.22;0.78;0.22" dur="2.1s" repeatCount="indefinite"/></polygon>
-      <text x="824" y="274" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8FAFC">Native Qt 6 Speed</text>
-      <rect x="824" y="285" width="46" height="3" rx="1.5" fill="#FBBF24" opacity="0.85"/>
-      <text x="760" y="338" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Ultra-low memory footprint, dark UI</text>
-      <text x="760" y="360" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94A3B8">& dynamic title bar on 3 OSes.</text>
+    <g class="f-card" style="animation-delay:-3.6s" filter="url(#cardDrop)">
+      <rect x="380" y="233" width="336" height="174" rx="18" fill="#000000"/>
+      <rect x="380" y="226" width="336" height="174" rx="18" fill="url(#fCardBg)" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="1.2"/>
+      <line x1="406" y1="227" x2="690" y2="227" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <rect class="f-trace" x="380" y="226" width="336" height="174" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.6" style="animation-delay:-5.8s"/>
+      <circle cx="426" cy="278" r="25" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+      <circle cx="415" cy="286" r="3.5" fill="#E4E4E7"/><circle cx="437" cy="270" r="3.5" fill="#FFFFFF"/>
+          <path d="M 419 286 C 426 286, 426 270, 433 270" fill="none" stroke="#D4D4D8" stroke-width="1.8" stroke-dasharray="4 4">
+            <animate attributeName="stroke-dashoffset" values="0;-16" dur="3.6s" repeatCount="indefinite"/></path>
+      <text x="466" y="274" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#F4F4F5">Advanced Routing</text>
+      <rect x="466" y="285" width="38" height="2.2" rx="1.1" fill="#D4D4D8" opacity="0.55"/>
+      <text x="404" y="338" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#D4D4D8">Custom rule-sets, GeoIP/GeoSite</text>
+      <text x="404" y="360" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#8A8A93">presets, AdBlock &amp; per-app rules.</text>
+    </g>
+    <g class="f-card" style="animation-delay:-5.8s" filter="url(#cardDrop)">
+      <rect x="736" y="233" width="336" height="174" rx="18" fill="#000000"/>
+      <rect x="736" y="226" width="336" height="174" rx="18" fill="url(#fCardBg)" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="1.2"/>
+      <line x1="762" y1="227" x2="1046" y2="227" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <rect class="f-trace" x="736" y="226" width="336" height="174" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.6" style="animation-delay:-9.3s"/>
+      <circle cx="782" cy="278" r="25" fill="#FFFFFF" fill-opacity="0.045" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+      <polygon points="784,263 772,280 781,280 779,293 792,276 783,276" fill="#FFFFFF" fill-opacity="0.16" stroke="#E4E4E7" stroke-width="1.5" stroke-linejoin="round">
+        <animate attributeName="fill-opacity" values="0.12;0.48;0.12" dur="4.8s" repeatCount="indefinite"/></polygon>
+      <text x="822" y="274" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#F4F4F5">Native Qt 6 Speed</text>
+      <rect x="822" y="285" width="38" height="2.2" rx="1.1" fill="#D4D4D8" opacity="0.55"/>
+      <text x="760" y="338" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#D4D4D8">Ultra-low memory footprint, dark UI</text>
+      <text x="760" y="360" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" fill="#8A8A93">&amp; dynamic title bar on 3 OSes.</text>
     </g>
 </svg>
