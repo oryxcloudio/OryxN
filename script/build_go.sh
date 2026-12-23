@@ -6,7 +6,7 @@ TAGS="with_clash_api,with_quic,with_wireguard,with_utls,with_dhcp,with_tailscale
 rm -rf "$DEST"
 mkdir -p "$DEST"
 
-# NO_UPDATER: source builds (the Makefile) update by rebuilding.
+NO_UPDATER=1
 if [[ ( "$GOOS" == "windows" || "$GOOS" == "linux" ) && -z "$NO_UPDATER" ]]; then
     FILE=$([[ "$GOOS" == "windows" ]] && echo "updater-windows-x${GOARCH: -2}.exe" || echo "updater-linux-$GOARCH")
     curl -fLso "$DEST/updater$([[ "$GOOS" == "windows" ]] && echo ".exe")" "https://github.com/throneproj/updater/releases/latest/download/$FILE"
