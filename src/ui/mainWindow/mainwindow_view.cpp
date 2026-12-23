@@ -368,10 +368,55 @@ void MainWindow::refresh_status(const QString &traffic_update) {
 }
 
 void MainWindow::refresh_window_title() {
-    QString title = software_name;
-    if (const auto version = QStringLiteral(NKR_VERSION); !version.isEmpty()) title += QLatin1Char(' ') + version;
-    if (Configs::KnownAdmin().value_or(false)) title += QStringLiteral(" [Admin]");
-    setWindowTitle(title);
+    const auto* settings = (Configs::dataManager && Configs::dataManager->settingsRepo)
+                               ? Configs::dataManager->settingsRepo.get()
+                               : nullptr;
+    const auto running = runningSnapshot();
+    const QString exitText = vpnAuth() ? vpnAuth()->exitStateText() : QString();
+    const auto [group_name, runningDetail] = runningContextOf(running.get(), exitText);
+    const QString routeName = (Configs::dataManager && Configs::dataManager->routesRepo)
+                                  ? Configs::dataManager->routesRepo->GetRouteProfileName(Configs::ActiveRouteId()).value_or(QString())
+                                  : QString();
+    const QString activeRouteName = routeName != QStringLiteral("Default") ? routeName : QString();
+    const auto* ks = Sys::KillSwitch::instance();
+    const auto killSwitchState = ks ? ks->state() : Sys::KillSwitch::State::Disabled;
+    const bool killSwitchBlocking = ks && killSwitchState == Sys::KillSwitch::State::Failed && ks->failedForIdentity();
+
+    QStringList parts;
+    if (Configs::KnownAdmin().value_or(false)) parts << QStringLiteral("[Admin]");
+    if (select_mode) parts << QStringLiteral("[") + tr("Select") + QStringLiteral("]");
+    if (!title_error.isEmpty()) parts << QStringLiteral("[") + title_error + QStringLiteral("]");
+    if (settings != nullptr) {
+        if (settings->spmode_vpn && !settings->spmode_system_proxy) parts << QStringLiteral("[Tun]");
+        else if (!settings->spmode_vpn && settings->spmode_system_proxy) parts << QStringLiteral("[System Proxy]");
+        else if (settings->spmode_vpn && settings->spmode_system_proxy) parts << QStringLiteral("[Tun+System Proxy]");
+
+        if (settings->kill_switch && killSwitchState == Sys::KillSwitch::State::Armed) {
+            parts << QStringLiteral("[") + tr("Kill switch") + QStringLiteral("]");
+        } else if (settings->kill_switch && killSwitchState == Sys::KillSwitch::State::Failed) {
+            parts << QStringLiteral("[") + (killSwitchBlocking ? tr("Kill switch is blocking traffic") : tr("Kill switch: not active")) + QStringLiteral("]");
+        }
+    }
+
+    QString appTitle = software_name;
+    if (const auto version = QStringLiteral(NKR_VERSION); !version.isEmpty()) {
+        appTitle += QLatin1Char(' ') + version;
+    }
+    parts << appTitle;
+
+    if (!activeRouteName.isEmpty()) {
+        parts << QStringLiteral("[") + activeRouteName + QStringLiteral("]");
+    }
+    if (running != nullptr) {
+        parts << running->outbound->DisplayTypeAndName() + QLatin1Char('@') + group_name;
+        const QString cleanDetail = QString(runningDetail).replace(QLatin1Char('\n'), QLatin1Char(' ')).trimmed();
+        if (!cleanDetail.isEmpty()) {
+            parts << cleanDetail;
+        }
+    }
+
+    const QString newTitle = parts.join(QLatin1Char(' '));
+    if (windowTitle() != newTitle) setWindowTitle(newTitle);
 }
 
 void MainWindow::refresh_tray_tooltip() {
