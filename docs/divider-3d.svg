@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="36" viewBox="0 0 1100 36" fill="none">
+  <defs>
+    <linearGradient id="divLine" x1="20" y1="18" x2="1080" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#C084FC" stop-opacity="0.98"/>
+      <stop offset="78%" stop-color="#34D399" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="dGlow" x="-50%" y="-200%" width="200%" height="500%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <line x1="20" y1="18" x2="1080" y2="18" stroke="url(#divLine)" stroke-width="1.8"/>
+  <rect x="460" y="16.5" width="95" height="3" rx="1.5" fill="#38BDF8" filter="url(#dGlow)">
+    <animate attributeName="x" values="502;20" dur="3.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.22;1" dur="3.0s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="545" y="16.5" width="95" height="3" rx="1.5" fill="#C084FC" filter="url(#dGlow)">
+    <animate attributeName="x" values="502;985" dur="3.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.22;1" dur="3.0s" repeatCount="indefinite"/>
+  </rect>
+  <polygon points="550,7 561,18 550,29 539,18" fill="#0F172A" stroke="#E0F2FE" stroke-width="1.6" filter="url(#dGlow)"/>
+  <circle cx="550" cy="18" r="3.4" fill="#38BDF8">
+    <animate attributeName="fill" values="#38BDF8;#E879F9;#34D399;#38BDF8" dur="4.2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

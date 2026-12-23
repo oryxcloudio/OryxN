@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1100" height="340" viewBox="0 0 1100 340" fill="none">
+  <defs>
+    <clipPath id="archClip"><rect x="4" y="4" width="1092" height="332" rx="24"/></clipPath>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1100" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#040712"/>
+      <stop offset="50%" stop-color="#0A1124"/>
+      <stop offset="100%" stop-color="#040712"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141F36"/>
+      <stop offset="100%" stop-color="#0A0F1F"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#082F49"/>
+    </linearGradient>
+    <!-- userSpaceOnUse fixes horizontal path gradients! -->
+    <linearGradient id="pipeCyan" x1="278" y1="152" x2="412" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="pipePurple" x1="278" y1="190" x2="412" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#34D399" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45"/>
+    </linearGradient>
+    <filter id="aGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="boxShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000000" flood-opacity="0.78"/>
+    </filter>
+
+    <path id="pLeftUp" d="M 278 152 L 412 152"/>
+    <path id="pLeftDn" d="M 412 190 L 278 190"/>
+    <path id="pRight1" d="M 688 152 C 745 152, 760 104, 822 104"/>
+    <path id="pRight2" d="M 688 171 L 822 171"/>
+    <path id="pRight3" d="M 688 190 C 745 190, 760 238, 822 238"/>
+  </defs>
+
+  <style>
+    .n-float1 { animation: nf 4.6s ease-in-out infinite; }
+    .n-float2 { animation: nf 5.2s ease-in-out infinite -1.5s; }
+    .n-float3 { animation: nf 4.9s ease-in-out infinite -2.8s; }
+    @keyframes nf { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    .dash-flow { stroke-dasharray: 9 7; animation: df 1.3s linear infinite; }
+    @keyframes df { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -32; } }
+    .dash-rev { stroke-dasharray: 9 7; animation: dfr 1.3s linear infinite; }
+    @keyframes dfr { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 32; } }
+  </style>
+
+  <g clip-path="url(#archClip)">
+    <rect x="0" y="0" width="1100" height="340" fill="url(#archBg)"/>
+    <text x="550" y="40" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="3.5" fill="#7DD3FC">LIVE DUAL-CORE ENCRYPTED PIPELINE</text>
+
+    <!-- Visible Glowing Animated Fiber Conduits -->
+    <g fill="none" stroke-width="2.4">
+      <path class="dash-flow" d="M 278 152 L 412 152" stroke="url(#pipeCyan)"/>
+      <path class="dash-rev" d="M 278 190 L 412 190" stroke="url(#pipePurple)"/>
+      <path class="dash-flow" d="M 688 152 C 745 152, 760 104, 822 104" stroke="#38BDF8" stroke-opacity="0.78"/>
+      <path class="dash-flow" d="M 688 171 L 822 171" stroke="#C084FC" stroke-opacity="0.82"/>
+      <path class="dash-flow" d="M 688 190 C 745 190, 760 238, 822 238" stroke="#34D399" stroke-opacity="0.78"/>
+    </g>
+
+    <!-- Glowing Moving Data Packets -->
+    <g filter="url(#aGlow)">
+      <circle r="4.8" fill="#38BDF8"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#pLeftUp"/></animateMotion></circle>
+      <circle r="4.8" fill="#34D399"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-0.7s"><mpath href="#pLeftDn"/></animateMotion></circle>
+      <circle r="4.4" fill="#7DD3FC"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#pRight1"/></animateMotion></circle>
+      <circle r="4.4" fill="#E879F9"><animateMotion dur="1.5s" repeatCount="indefinite" begin="-0.5s"><mpath href="#pRight2"/></animateMotion></circle>
+      <circle r="4.4" fill="#6EE7B7"><animateMotion dur="2.0s" repeatCount="indefinite" begin="-1.1s"><mpath href="#pRight3"/></animateMotion></circle>
+    </g>
+
+    <!-- LEFT 3D SLAB: DESKTOP CLIENT -->
+    <g class="n-float1" filter="url(#boxShadow)">
+      <rect x="44" y="96" width="234" height="160" rx="18" fill="#020617"/>
+      <rect x="44" y="90" width="234" height="160" rx="18" fill="url(#cardGrad)" stroke="#38BDF8" stroke-opacity="0.62" stroke-width="1.5"/>
+      <rect x="64" y="90" width="194" height="3.5" rx="2" fill="#38BDF8" opacity="0.85"/>
+      <rect x="135" y="112" width="52" height="34" rx="6" fill="#0F172A" stroke="#7DD3FC" stroke-width="1.8"/>
+      <path d="M 127 150 L 195 150" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="161" cy="129" r="6" fill="#38BDF8" fill-opacity="0.32"/>
+      <text x="161" y="182" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#F8FAFC">OryxN Qt 6 UI</text>
+      <text x="161" y="204" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">System Proxy &amp; TUN Mode</text>
+      <text x="161" y="228" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#38BDF8">Windows • Linux • macOS</text>
+    </g>
+
+    <!-- CENTER 3D REACTOR SLAB: ORYXNCORE -->
+    <g class="n-float2" filter="url(#boxShadow)">
+      <rect x="412" y="79" width="276" height="196" rx="22" fill="#020617"/>
+      <rect x="412" y="72" width="276" height="196" rx="22" fill="url(#coreGrad)" stroke="#A855F7" stroke-opacity="0.85" stroke-width="2"/>
+      <circle cx="550" cy="128" r="33" fill="none" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.8" stroke-dasharray="10 6">
+        <animateTransform attributeName="transform" type="rotate" from="0 550 128" to="360 550 128" dur="10s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="550" cy="128" r="22" fill="none" stroke="#C084FC" stroke-opacity="0.85" stroke-width="2.2" stroke-dasharray="6 4">
+        <animateTransform attributeName="transform" type="rotate" from="360 550 128" to="0 550 128" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="550" cy="128" r="10" fill="#38BDF8" filter="url(#aGlow)">
+        <animate attributeName="r" values="8;12;8" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="550" y="185" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="900" fill="#FFFFFF">OryxNCore Engine</text>
+      <text x="550" y="207" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#D8B4FE">sing-box v1.15  +  Xray-core 26</text>
+      <rect x="444" y="222" width="212" height="28" rx="14" fill="#0F172A" fill-opacity="0.9" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="1.1"/>
+      <text x="550" y="240" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6EE7B7">GeoIP • Rule-Sets • Kill Switch</text>
+    </g>
+
+    <!-- RIGHT 3D GLOBAL NODES -->
+    <g class="n-float3" filter="url(#boxShadow)">
+      <rect x="822" y="81" width="234" height="54" rx="14" fill="#020617"/>
+      <rect x="822" y="76" width="234" height="54" rx="14" fill="url(#cardGrad)" stroke="#38BDF8" stroke-opacity="0.62" stroke-width="1.4"/>
+      <circle cx="848" cy="103" r="5" fill="#34D399" filter="url(#aGlow)"/>
+      <text x="866" y="100" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#F8FAFC">VLESS / Reality</text>
+      <text x="866" y="118" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#7DD3FC">TR • DE • NL • FI • UK</text>
+
+      <rect x="822" y="149" width="234" height="54" rx="14" fill="#020617"/>
+      <rect x="822" y="144" width="234" height="54" rx="14" fill="url(#cardGrad)" stroke="#C084FC" stroke-opacity="0.62" stroke-width="1.4"/>
+      <circle cx="848" cy="171" r="5" fill="#C084FC" filter="url(#aGlow)"/>
+      <text x="866" y="168" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#F8FAFC">Hysteria2 / TUIC</text>
+      <text x="866" y="186" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#D8B4FE">QUIC Ultra-Fast UDP</text>
+
+      <rect x="822" y="217" width="234" height="54" rx="14" fill="#020617"/>
+      <rect x="822" y="212" width="234" height="54" rx="14" fill="url(#cardGrad)" stroke="#34D399" stroke-opacity="0.62" stroke-width="1.4"/>
+      <circle cx="848" cy="239" r="5" fill="#38BDF8" filter="url(#aGlow)"/>
+      <text x="866" y="236" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#F8FAFC">WireGuard / SS / SSH</text>
+      <text x="866" y="254" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6EE7B7">Multi-Protocol Encrypted</text>
+    </g>
+  </g>
+  <rect x="4" y="4" width="1092" height="332" rx="24" fill="none" stroke="#38BDF8" stroke-opacity="0.36" stroke-width="1.5"/>
+</svg>
