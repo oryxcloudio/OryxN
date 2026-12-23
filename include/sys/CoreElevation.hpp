@@ -8,18 +8,18 @@
 
 class QObject;
 
-// Windows: OryxN runs as a standard user while ThroneCore (the core and --guard) runs elevated through a per-user scheduled
+// Windows: OryxN runs as a standard user while OryxNCore (the core and --guard) runs elevated through a per-user scheduled
 // task that a one-time UAC grant registers, the counterpart of the setuid core on Linux and macOS. Elsewhere a no-op.
 namespace Sys::CoreElevation {
     enum class Status {
         Unsupported,
         NotGranted,
-        // Granted for a ThroneCore.exe that has changed since (an update): it needs a new grant.
+        // Granted for a OryxNCore.exe that has changed since (an update): it needs a new grant.
         Stale,
         Granted,
     };
 
-    // The task path ThroneCore's unelevated stub runs; set only when the core should start elevated.
+    // The task path OryxNCore's unelevated stub runs; set only when the core should start elevated.
     inline constexpr const char *kTaskEnv = "THRONE_ELEVATION_TASK";
 
     // Exit codes of the elevated helper mode; -1 from Grant()/Revoke()/RunUpdater() means UAC was declined.

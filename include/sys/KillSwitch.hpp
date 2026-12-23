@@ -20,7 +20,7 @@ namespace Sys {
     public:
         enum class State { Disabled, Arming, Armed, Failed };
 
-        // ThroneCore's exit code when THRONE_GUARD is set but it cannot adopt the guard group (no CAP_SETGID, or the GID is not
+        // OryxNCore's exit code when THRONE_GUARD is set but it cannot adopt the guard group (no CAP_SETGID, or the GID is not
         // mapped in this user namespace). Must match guard.IdentityExitCode in core/internal/guard/guard.go.
         static constexpr int kCoreIdentityExitCode = 86;
 

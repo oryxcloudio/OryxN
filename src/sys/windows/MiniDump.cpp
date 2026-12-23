@@ -435,26 +435,26 @@ void Windows_ConfigureWER(bool onlyIfAbsent) {
 
     // The core is a separate process: its fatal Go runtime aborts are invisible to anything installed in this one.
     const WerRegistration self = RegisterWerApp(exeName, g_dumpPathTemplate, keepExisting);
-    const WerRegistration core = RegisterWerApp(L"ThroneCore.exe", g_dumpPathTemplate, keepExisting);
+    const WerRegistration core = RegisterWerApp(L"OryxNCore.exe", g_dumpPathTemplate, keepExisting);
     const QString selfName = QString::fromWCharArray(exeName);
     if (self == WerRegistration::Failed || core == WerRegistration::Failed) {
         LOG_INFO("WER LocalDumps not registered (needs admin); crashes that bypass "
                  "the exception filter will go to %LOCALAPPDATA%\\CrashDumps if "
                  "LocalDumps is enabled machine-wide");
     } else if (self == WerRegistration::Kept && core == WerRegistration::Kept) {
-        LOG_INFO(QStringLiteral("WER LocalDumps already registered for %1 and ThroneCore.exe; left as is").arg(selfName));
+        LOG_INFO(QStringLiteral("WER LocalDumps already registered for %1 and OryxNCore.exe; left as is").arg(selfName));
     } else if (self == WerRegistration::Kept || core == WerRegistration::Kept) {
         LOG_INFO(QStringLiteral("WER LocalDumps registered for %1; the existing key for %2 was left as is")
-                     .arg(self == WerRegistration::Written ? selfName : QStringLiteral("ThroneCore.exe"),
-                          self == WerRegistration::Kept ? selfName : QStringLiteral("ThroneCore.exe")));
+                     .arg(self == WerRegistration::Written ? selfName : QStringLiteral("OryxNCore.exe"),
+                          self == WerRegistration::Kept ? selfName : QStringLiteral("OryxNCore.exe")));
     } else {
-        LOG_INFO(QStringLiteral("WER LocalDumps registered for %1 and ThroneCore.exe").arg(selfName));
+        LOG_INFO(QStringLiteral("WER LocalDumps registered for %1 and OryxNCore.exe").arg(selfName));
     }
 }
 
 bool Windows_RegisterWerDumps(const wchar_t *guiExeName, const wchar_t *folder) {
     if (guiExeName == nullptr || *guiExeName == L'\0' || folder == nullptr || *folder == L'\0') return false;
     const bool gui = RegisterWerApp(guiExeName, folder, false) == WerRegistration::Written;
-    const bool core = RegisterWerApp(L"ThroneCore.exe", folder, false) == WerRegistration::Written;
+    const bool core = RegisterWerApp(L"OryxNCore.exe", folder, false) == WerRegistration::Written;
     return gui && core;
 }

@@ -71,7 +71,7 @@ Type: files; Name: "{app}\updater.old"
 Filename: "{app}\OryxN.exe"; Description: "{cm:LaunchProgram,OryxN}"; Flags: postinstall nowait skipifsilent
 
 [UninstallRun]
-; Removes this user's elevated-core task and protected ThroneCore copy; asks for UAC only when there is one.
+; Removes this user's elevated-core task and protected OryxNCore copy; asks for UAC only when there is one.
 Filename: "{app}\OryxN.exe"; Parameters: "--elevated-helper uninstall"; Flags: runhidden waituntilterminated; RunOnceId: "RevokeCoreElevation"
 
 [Code]
@@ -170,7 +170,7 @@ begin
   try
     Locator := CreateOleObject('WbemScripting.SWbemLocator');
     Service := Locator.ConnectServer('.', 'root\CIMV2');
-    Processes := Service.ExecQuery('SELECT * FROM Win32_Process WHERE Name = ''OryxN.exe'' OR Name = ''ThroneCore.exe''');
+    Processes := Service.ExecQuery('SELECT * FROM Win32_Process WHERE Name = ''OryxN.exe'' OR Name = ''OryxNCore.exe''');
     for I := 0 to Processes.Count - 1 do
     begin
       Process := Processes.ItemIndex(I);
@@ -248,7 +248,7 @@ begin
     StopThrone;
     RemoveAssociations;
     RemoveCrashDumpKey('OryxN.exe');
-    RemoveCrashDumpKey('ThroneCore.exe');
+    RemoveCrashDumpKey('OryxNCore.exe');
     DeleteUserData := SuppressibleMsgBox('Also delete your OryxN profiles, settings and logs?' + #13#10#13#10 +
       'Choose No if you plan to reinstall OryxN later and want to keep them.', mbConfirmation, MB_YESNO, IDYES) = IDYES;
   end

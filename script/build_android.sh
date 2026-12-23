@@ -8,7 +8,7 @@ DEST=${DEST:-$PWD/deployment/android}
 
 mkdir -p "$DEST"
 
-#### Go: core/mobile -> ThroneCore.aar ####
+#### Go: core/mobile -> OryxNCore.aar ####
 pushd core
 VERSION_SINGBOX=$(go list -m -f '{{.Version}}' github.com/sagernet/sing-box)
 LDFLAGS="-s -w -checklinkname=0 -X github.com/sagernet/sing-box/constant.Version=${VERSION_SINGBOX} -X runtime.godebugDefault=multipathtcp=0,tlsdemote256ecc=0"
@@ -17,15 +17,15 @@ bind() {
     -ldflags "$3" -tags "$TAGS" ./mobile
 }
 
-bind "$DEST/ThroneCore.aar" android/arm64,android/amd64 "$LDFLAGS"
+bind "$DEST/OryxNCore.aar" android/arm64,android/amd64 "$LDFLAGS"
 
 # armeabi-v7a has more than 32 MB of text. Go decides whether a call needs a trampoline from its own layout and the
 # symbol start (golang/go#58425), so calls just past that range are left to lld, whose range thunks drop the offset
 # into runtime.duffcopy/duffzero and corrupt the stack. -debugtramp=2 routes every cross-package call through Go's
 # own trampolines instead.
 ARM_DIR=$(mktemp -d)
-bind "$ARM_DIR/ThroneCore.aar" android/arm "$LDFLAGS -debugtramp=2"
-python3 - "$DEST/ThroneCore.aar" "$ARM_DIR/ThroneCore.aar" <<'EOF'
+bind "$ARM_DIR/OryxNCore.aar" android/arm "$LDFLAGS -debugtramp=2"
+python3 - "$DEST/OryxNCore.aar" "$ARM_DIR/OryxNCore.aar" <<'EOF'
 import os, sys, zipfile
 
 main, arm = sys.argv[1:3]
